@@ -1,0 +1,127 @@
+title: Závod
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        zavod:
+          type: tab
+          title: Závod
+          fields:
+            header.title:
+              type: text
+              label: Název závodu
+              validate:
+                required: true
+            header.date:
+              type: datetime
+              label: Datum a čas startu
+              help: Podle data se nadcházející závody řadí (nejbližší se zobrazí velký).
+              validate:
+                required: true
+            header.archiv:
+              type: toggle
+              label: Přesunout do archivu
+              help: Zapnuto = závod se ukáže v Archivu a po jeho otevření se zobrazí výsledky. Vypnuto = je to nadcházející závod.
+              highlight: 1
+              default: 0
+              options:
+                1: Archiv
+                0: Nadcházející
+              validate:
+                type: bool
+            header.published:
+              type: toggle
+              label: Zveřejněno
+              highlight: 1
+              default: 1
+              options:
+                1: Ano
+                0: Ne (koncept)
+              validate:
+                type: bool
+            header.poster:
+              type: file
+              label: Plakát (nahrajte přímo sem)
+              multiple: false
+              destination: 'self@'
+              accept:
+                - image/webp
+                - image/jpeg
+                - image/png
+            header.poster_alt:
+              type: text
+              label: Popis plakátu (pro nevidomé)
+            header.poster_land:
+              type: toggle
+              label: Plakát je na šířku
+              highlight: 0
+              default: 0
+              options:
+                1: Ano
+                0: Ne
+              validate:
+                type: bool
+            content:
+              type: markdown
+              label: Popis závodu
+              help: První odstavec je shrnutí (třídy, vstupné, kde), další odstavce rozepsání. Zobrazí se pod názvem (u nadcházejícího) i v okně archivu.
+        program:
+          type: tab
+          title: Program a informace
+          fields:
+            header.program:
+              type: list
+              label: Program dne
+              style: vertical
+              fields:
+                .cas:
+                  type: text
+                  label: Čas
+                  placeholder: '07:45'
+                .text:
+                  type: text
+                  label: Co se děje
+            header.vstupne:
+              type: list
+              label: Vstupné
+              style: vertical
+              fields:
+                .label:
+                  type: text
+                  label: Kdo
+                  placeholder: Dospělí
+                .cena:
+                  type: text
+                  label: Cena
+                  placeholder: 300 Kč
+            header.pro_jezdce:
+              type: list
+              label: Informace pro jezdce
+              style: vertical
+              fields:
+                .label:
+                  type: text
+                  label: Co
+                  placeholder: Otevření depa
+                .hodnota:
+                  type: text
+                  label: Kdy / kolik
+                  placeholder: pátek od 10:00
+            header.pozn_titul:
+              type: text
+              label: Nadpis poznámky pro jezdce (volitelné)
+            header.pozn:
+              type: textarea
+              label: Poznámka pro jezdce (volitelné)
+              rows: 5
+              help: Odstavce oddělte prázdným řádkem.
+        vysledky:
+          type: tab
+          title: Výsledky
+          fields:
+            header.vysledky:
+              type: markdown
+              label: Výsledky a průběh závodu
+              help: Zobrazí se v okně závodu v Archivu. Tučně **tak**, seznam začnete pomlčkou.

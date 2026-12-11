@@ -1,0 +1,17 @@
+title: Závody (stránka)
+child_type: zavod
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        obsah:
+          type: tab
+          title: Stránka
+          fields:
+            header.title:
+              type: text
+              label: Název stránky
+              validate:
+                required: true

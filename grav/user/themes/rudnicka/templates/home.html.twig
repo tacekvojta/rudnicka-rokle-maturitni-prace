@@ -1,0 +1,171 @@
+{% extends 'partials/base.html.twig' %}
+{% import 'partials/media.html.twig' as mm %}
+{% set active = 'home' %}
+{% set body_class = 'has-wm' %}
+{% set header_solid = false %}
+{% block meta %}
+  <meta name="description" content="Motokrosová trať Rudnická rokle v Rudníku: tréninky čtyři dny v týdnu, republikové závody a zázemí pro jezdce i diváky.">
+  <link rel="canonical" href="https://rudnickarokle.cz/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rudnická rokle">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Rudnická rokle | Motokrosová trať">
+  <meta property="og:description" content="Motokrosová trať Rudnická rokle v Rudníku: tréninky čtyři dny v týdnu, republikové závody a zázemí pro jezdce i diváky.">
+  <meta property="og:url" content="https://rudnickarokle.cz/">
+  <meta property="og:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rudnická rokle | Motokrosová trať">
+  <meta name="twitter:description" content="Motokrosová trať Rudnická rokle v Rudníku: tréninky čtyři dny v týdnu, republikové závody a zázemí pro jezdce i diváky.">
+  <meta name="twitter:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <title>Rudnická rokle | Motokrosová trať</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://rudnickarokle.cz/#areal","name":"Rudnická rokle","description":"Přírodní motokrosová trať v Rudníku u Trutnova. Tréninky, závody a soustředění od roku 1966.","url":"https://rudnickarokle.cz/","image":"https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg","logo":"https://rudnickarokle.cz/user/themes/rudnicka/assets/images/logo-clean.png","telephone":"+420734579111","address":{"@type":"PostalAddress","streetAddress":"Rudník č. p. 313","addressLocality":"Rudník","addressCountry":"CZ"},"geo":{"@type":"GeoCoordinates","latitude":50.572319,"longitude":15.73394},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Thursday","Friday"],"opens":"14:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"18:30"}],"sameAs":["https://www.facebook.com/Rudnickarokle","https://www.instagram.com/rudnickarokle/"]},{"@type":"WebSite","@id":"https://rudnickarokle.cz/#web","url":"https://rudnickarokle.cz/","name":"Rudnická rokle","inLanguage":"cs"}]}</script>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/index.css', 90) %}
+{% endblock %}
+{% block head_extra %}
+  <link rel="preload" href="{{ theme_url }}/assets/images/hero-poster-m.webp" as="image" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
+  <link rel="preload" href="{{ theme_url }}/assets/images/hero-poster.webp" as="image" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
+{% endblock %}
+{% block main %}
+    <section class="stage" aria-label="Úvod">
+      <video class="stage__video" id="heroVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback data-poster="{{ theme_url }}/assets/images/hero-poster.webp" data-poster-m="{{ theme_url }}/assets/images/hero-poster-m.webp" data-src="{{ theme_url }}/assets/videos/hero.mp4" data-src-m="{{ theme_url }}/assets/videos/hero-m.mp4">
+      </video>
+      <script src="{{ theme_url }}/assets/js/index.js"></script>
+      <div class="stage__scrim"></div>
+      <div class="stage__atmos" aria-hidden="true"><svg class="stage__topo" overflow="visible" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><radialGradient id="topoFade" gradientUnits="userSpaceOnUse" cx="520" cy="360" r="640"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g stroke="url(#topoFade)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M 755.4,-515.2 C 833.1,-422.6 897.8,-316.2 920.9,-195.5 C 944.0,-74.7 959.9,53.6 919.9,174.2 C 879.9,294.8 814.6,406.9 720.1,493.5 C 625.7,580.0 503.1,622.9 381.7,651.7 C 260.3,680.5 135.8,656.5 19.2,623.5 C -97.4,590.4 -205.4,530.5 -291.4,444.4" opacity="0.80"/><path d="M 846.8,-591.8 C 937.5,-483.7 1019.3,-361.7 1046.5,-219.5 C 1073.7,-77.3 1056.5,68.3 1011.4,204.5 C 966.2,340.8 865.2,446.3 762.9,540.1 C 660.5,633.9 530.4,687.2 397.6,718.7 C 264.7,750.2 124.2,763.9 -9.9,725.9 C -144.0,687.9 -281.6,638.1 -383.3,536.3" opacity="0.75"/><path d="M 938.4,-668.7 C 1042.2,-544.9 1091.7,-388.8 1121.4,-233.8 C 1151.0,-78.9 1112.5,76.9 1064.3,222.1 C 1016.2,367.3 931.9,498.0 819.1,601.4 C 706.2,704.8 580.0,804.0 426.4,840.4 C 272.8,876.8 110.1,895.2 -45.4,851.1 C -200.8,807.0 -335.8,714.5 -448.6,601.6" opacity="0.70"/><path d="M 982.5,-705.7 C 1092.6,-574.4 1148.5,-410.0 1180.0,-245.1 C 1211.6,-80.1 1217.7,92.9 1164.0,255.1 C 1110.2,417.4 1042.6,583.9 912.3,703.2 C 782.1,822.5 627.0,914.7 453.7,955.7 C 280.4,996.8 102.4,966.1 -64.6,918.7 C -231.5,871.4 -366.4,757.8 -485.6,638.6" opacity="0.65"/><path d="M 1040.7,-754.5 C 1159.2,-613.3 1270.2,-455.6 1305.9,-269.1 C 1341.6,-82.7 1357.9,114.2 1296.7,299.1 C 1235.4,484.0 1120.1,644.1 977.7,774.5 C 835.3,905.0 647.5,962.8 465.6,1005.9 C 283.8,1049.0 96.0,1026.0 -80.8,975.9 C -257.5,925.8 -431.3,849.4 -563.9,716.9" opacity="0.60"/><path d="M 1152.0,-847.9 C 1286.4,-687.7 1391.5,-501.0 1431.2,-293.1 C 1471.0,-85.3 1428.3,124.9 1363.3,321.2 C 1298.3,517.4 1154.6,670.8 1006.8,806.3 C 859.0,941.7 679.0,1036.9 483.9,1083.1 C 288.9,1129.4 81.3,1162.0 -117.6,1105.6 C -316.4,1049.2 -514.4,966.6 -664.0,817.0" opacity="0.55"/><path d="M 1230.9,-914.1 C 1376.6,-740.5 1435.8,-517.5 1477.0,-301.9 C 1518.3,-86.2 1477.7,132.4 1410.1,336.7 C 1342.4,540.9 1240.9,737.9 1079.6,885.7 C 918.2,1033.6 738.7,1177.6 518.7,1229.7 C 298.6,1281.9 67.6,1288.6 -151.8,1226.4 C -371.3,1164.2 -551.4,1018.9 -708.7,861.7" opacity="0.50"/><path d="M 1257.1,-936.1 C 1406.6,-758.0 1502.9,-542.7 1546.5,-315.2 C 1590.0,-87.7 1615.0,153.3 1540.0,379.7 C 1464.9,606.1 1362.6,832.3 1182.2,997.7 C 1001.7,1163.0 777.4,1268.6 541.1,1324.6 C 304.9,1380.5 63.3,1329.0 -162.7,1264.9 C -388.8,1200.8 -580.6,1060.1 -743.8,896.8" opacity="0.45"/><path d="M 1335.9,-1002.2 C 1496.6,-810.6 1652.6,-598.7 1701.2,-344.8 C 1749.8,-90.9 1751.3,174.1 1669.0,422.5 C 1586.7,670.9 1414.2,872.4 1225.7,1045.1 C 1037.1,1217.9 789.3,1296.8 548.1,1354.0 C 306.9,1411.1 55.1,1404.9 -183.3,1337.3 C -421.6,1269.7 -665.3,1179.6 -845.9,998.9" opacity="0.40"/></g></svg></div>
+      <div class="stage__grain" aria-hidden="true"></div>
+
+      <div class="stage__body">
+        <div>
+          <h1 class="display stage__title">Rudnická<br><span>rokle<small class="stage__since">od roku 1966</small></span></h1>
+          <p class="stage__lead">Přírodní motokrosová trať mezi Červenou výšinou a Sovím vrchem. Tréninky čtyři dny v týdnu, republikové závody a zázemí pro jezdce i diváky.</p>
+          <div class="stage__actions">
+            <a href="{{ base_url_relative }}/zavody" class="btn btn--sq-red">Závody</a>
+            <a href="{{ base_url_relative }}/aktuality" class="btn btn--race btn--race-light">Aktuality</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__ruler" aria-hidden="true"></div>
+
+
+    </section>
+
+
+    <section class="section" aria-label="Rozcestník">
+      <div class="wrap">
+        <div class="gate-head">
+          <h2 class="display h2">Objevte rokli</h2>
+        </div>
+        <div class="gates">
+          <a href="{{ base_url_relative }}/zavody" class="gate">
+            <img src="{{ theme_url }}/assets/images/action-1.webp" srcset="{{ theme_url }}/assets/images/action-1-640.webp 640w, {{ theme_url }}/assets/images/action-1-768.webp 768w, {{ theme_url }}/assets/images/action-1.webp 900w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 30vw, 25vw" alt="" width="900" height="600" loading="lazy">
+            <span class="gate__txt"><span class="gate__who">Pro diváky</span><span class="gate__name">Závody <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="gate__sub">Open MČR a motoskijöring</span></span>
+          </a>
+          <a href="{{ base_url_relative }}/treninky" class="gate">
+            <img src="{{ theme_url }}/assets/images/trat-1.webp" srcset="{{ theme_url }}/assets/images/trat-1-640.webp 640w, {{ theme_url }}/assets/images/trat-1-768.webp 768w, {{ theme_url }}/assets/images/trat-1-1024.webp 1024w, {{ theme_url }}/assets/images/trat-1.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 30vw, 25vw" alt="" width="1600" height="1065" loading="lazy">
+            <span class="gate__txt"><span class="gate__who">Pro jezdce</span><span class="gate__name">Tréninky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="gate__sub">Út, čt, pá a so · rozpis a ceník</span></span>
+          </a>
+          <a href="{{ base_url_relative }}/trat" class="gate">
+            <img class="op-8-35" src="{{ theme_url }}/assets/images/trat-5.webp" srcset="{{ theme_url }}/assets/images/trat-5-640.webp 640w, {{ theme_url }}/assets/images/trat-5-768.webp 768w, {{ theme_url }}/assets/images/trat-5-1024.webp 1024w, {{ theme_url }}/assets/images/trat-5.webp 1200w" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 30vw, 25vw" alt="" width="1200" height="799" loading="lazy">
+            <span class="gate__txt"><span class="gate__who">Okruh a historie</span><span class="gate__name">O trati <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="gate__sub">Šedesát let v jedné rokli</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wm wm--l section--flush" aria-label="Co u nás najdete">
+      <div class="wrap">
+        <div class="feat__head">
+          <h2 class="display h2">Co u nás najdete</h2>
+          <p class="lead">Přírodní trať, pravidelné tréninky a zázemí, které jezdci potřebují. A svahy, ze kterých je vidět na celý okruh.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <h3 class="feat__t">Přírodní trať</h3>
+            <p class="feat__x">Okruh dlouhý 1 600 až 2 100 m s mnoha zatáčkami, terénními vlnami a skoky.</p>
+          </div>
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h3 class="feat__t">Tréninky</h3>
+            <p class="feat__x">Út, čt a pá 14:00–18:30, v sobotu 10:00–18:30. Ostatní dny po domluvě.</p>
+          </div>
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+            <h3 class="feat__t">Závody</h3>
+            <p class="feat__x">Open MČR v motokrosu a v zimě motoskijöring, které pořádá Rudnická rokle.</p>
+          </div>
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <h3 class="feat__t">SMX soustředění</h3>
+            <p class="feat__x">Dvoudenní trénink s trenéry Pavlem Dvořáčkem a Danielem Mandysem.</p>
+          </div>
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <h3 class="feat__t">Zázemí pro jezdce</h3>
+            <p class="feat__x">Parkování, elektřina v depu, sociální zázemí a mytí motorek.</p>
+          </div>
+          <div class="feat__i">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <h3 class="feat__t">Místo pro diváky</h3>
+            <p class="feat__x">Svahy rokle s výhledem na většinu trati a doprovodný program na závodech.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wm wm--r section--flush" aria-label="Aktuality">
+      <div class="wrap">
+        <div class="blog-head">
+          <h2 class="display h2">Aktuality</h2>
+          <div class="blog-ctrl">
+            <a href="{{ base_url_relative }}/aktuality" class="btn btn--outline">Všechny aktuality</a>
+            <button type="button" class="rail-btn" id="railPrev" aria-label="Předchozí aktuality" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="rail-btn" id="railNext" aria-label="Další aktuality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="posts posts--rail" id="postRail">
+          {% for p in page.find('/aktuality').children.published.order('date', 'desc').slice(0, 6) %}
+          {% set im = p.media[(mm.name(p.header.image) ~ '')|trim] %}
+          <article class="post reveal" style="--i:{{ loop.index0 }}" data-nahled="{{ p.route }}">
+            {% if im %}<a href="{{ p.url }}" class="post__img"><img src="{{ im.cropResize(720, 10000).format('webp').url }}" srcset="{{ srcset(im, [360, 540, 720, 1080]) }}" sizes="(max-width: 700px) 70vw, 360px" alt="{{ p.header.image_alt }}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy"{% if p.header.image_position %} style="object-position: {{ p.header.image_position }};"{% endif %}></a>{% endif %}
+            <div class="post__meta"><time datetime="{{ p.date|date('Y-m-d') }}">{{ p.date|date('j. n. Y') }}</time></div>
+            <h3 class="post__t"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+            <p class="post__x">{{ p.header.perex_list ?: p.header.perex }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section loc5 section--flush" aria-label="Kde leží trať">
+      <div class="wrap">
+        <svg class="loc5__word" viewBox="0 0 1000 127" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><text x="24" y="126" textLength="958" lengthAdjust="spacing" transform="skewX(-8)">RUDNICKÁ ROKLE</text></svg>
+        <div class="loc5__in">
+          <div class="loc5__txt">
+            <h2 class="display h2">Kde leží trať</h2>
+            <p class="lead">Mezi Červenou výšinou a Sovím vrchem, nad obcí Rudník u Trutnova.</p>
+            <dl class="loc5__facts">
+              <div><dt>Okres</dt><dd>Trutnov</dd></div>
+              <div><dt>GPS</dt><dd>50°34'N, 15°44'E</dd></div>
+            </dl>
+            <a href="{{ base_url_relative }}/kontakt" class="btn btn--outline">Kontakt a příjezd</a>
+          </div>
+          <div class="loc5__map">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=15.13394%2C50.15232%2C16.33394%2C50.99232&amp;layer=mapnik&amp;marker=50.57232%2C15.73394" title="Mapa motokrosového areálu Rudnická rokle" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <a class="loc3__btn" href="https://www.google.com/maps/search/?api=1&amp;query=50.57232,15.73394" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Zobrazit přesnou polohu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endblock %}
+{% block scripts %}
+  <script src="{{ theme_url }}/assets/js/rail.js"></script>
+{% endblock %}

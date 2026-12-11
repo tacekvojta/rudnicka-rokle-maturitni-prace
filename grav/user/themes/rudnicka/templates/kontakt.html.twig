@@ -1,0 +1,110 @@
+{% extends 'partials/base.html.twig' %}
+{% set active = 'kontakt' %}
+{% set body_class = 'has-wm kt-page' %}
+{% set header_solid = true %}
+{% block meta %}
+  <meta name="description" content="Telefony a e-maily na pořadatele, mapa a příjezd do motokrosového areálu Rudnická rokle v Rudníku u Trutnova. Na trať jezděte jen okolo prodejny COOP.">
+  <link rel="canonical" href="https://rudnickarokle.cz/kontakt">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rudnická rokle">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Kontakt a příjezd | Rudnická rokle">
+  <meta property="og:description" content="Telefony a e-maily na pořadatele, mapa a příjezd do motokrosového areálu Rudnická rokle v Rudníku u Trutnova. Na trať jezděte jen okolo prodejny COOP.">
+  <meta property="og:url" content="https://rudnickarokle.cz/kontakt">
+  <meta property="og:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kontakt a příjezd | Rudnická rokle">
+  <meta name="twitter:description" content="Telefony a e-maily na pořadatele, mapa a příjezd do motokrosového areálu Rudnická rokle v Rudníku u Trutnova. Na trať jezděte jen okolo prodejny COOP.">
+  <meta name="twitter:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <title>Kontakt a příjezd | Rudnická rokle</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://rudnickarokle.cz/kontakt","name":"Kontakt a příjezd | Rudnická rokle","description":"Telefony a e-maily na pořadatele, mapa a příjezd do motokrosového areálu Rudnická rokle v Rudníku u Trutnova. Na trať jezděte jen okolo prodejny COOP.","inLanguage":"cs","isPartOf":{"@id":"https://rudnickarokle.cz/#web"},"about":{"@id":"https://rudnickarokle.cz/#areal"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://rudnickarokle.cz/"},{"@type":"ListItem","position":2,"name":"Kontakt","item":"https://rudnickarokle.cz/kontakt"}]}]}</script>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/kontakt.css', 90) %}
+{% endblock %}
+{% block head_extra %}
+
+{% endblock %}
+{% block main %}
+    <section class="zh" aria-label="Úvod">
+      <div class="zh__bg" aria-hidden="true">
+        <img class="zh__img op-50-38" src="{{ theme_url }}/assets/images/trat-2.webp" srcset="{{ theme_url }}/assets/images/trat-2-640.webp 640w, {{ theme_url }}/assets/images/trat-2-1024.webp 1024w, {{ theme_url }}/assets/images/trat-2.webp 1200w" sizes="100vw" alt="" width="1200" height="799">
+        <div class="zh__tint"></div>
+        <div class="zh__shade"></div>
+        <div class="zh__grain"></div>
+      </div>
+      <h1 class="display zh__t">Kontakt</h1>
+      <div class="zh__atmos" aria-hidden="true"><svg class="zh__arcs" viewBox="0 0 1000 350" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true"><g stroke="#fff" stroke-width="1.25" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M 559.1 343.7 A 414 414 0 0 0 1041 -121.6" stroke-opacity=".3"/><path d="M 550.8 391 A 462 462 0 0 0 1088.5 -128.3" stroke-opacity=".22"/><path d="M 542.5 438.3 A 510 510 0 0 0 1136 -135" stroke-opacity=".15"/></g></svg></div>
+    </section>
+
+    <div class="zs kt2">
+
+      <section class="section wm wm--r section--flush" aria-label="Kontakty">
+        <div class="wrap">
+          <div class="zs__head kt2__top"><h2 class="display h2">Spojte se s námi</h2></div>
+          <div class="kt2__cols">
+            <div class="kt2__col">
+              <div class="zs__head"><h2 class="display h2">Telefon</h2></div>
+              <ul class="kt2__list">
+              <li class="kt2__r"><div class="kt2__w"><b>Pavel ml.</b><span>tréninky a technické záležitosti</span></div><a class="kt2__num" href="tel:+420734579111">+420 734 579 111</a></li>
+              <li class="kt2__r"><div class="kt2__w"><b>Pavel</b><span>technické a obchodní záležitosti</span></div><a class="kt2__num" href="tel:+420734579112">+420 734 579 112</a></li>
+              <li class="kt2__r"><div class="kt2__w"><b>Miroslava</b><span>obchodní záležitosti a zázemí</span></div><a class="kt2__num" href="tel:+420734579113">+420 734 579 113</a></li>
+              <li class="kt2__r"><div class="kt2__w"><b>Markéta</b><span>communication in English</span></div><a class="kt2__num" href="tel:+420734579110">+420 734 579 110</a></li>
+              </ul>
+            </div>
+            <div class="kt2__col">
+              <div class="zs__head"><h2 class="display h2">E-mail</h2></div>
+              <ul class="kt2__list">
+            <li class="kt2__r"><div class="kt2__w"><b>E-mail areálu</b><span>obecné dotazy</span></div><a class="kt2__num kt2__num--m" href="{{ 'mailto:pavel.smahel@tiscali.cz'|skryt_email }}">{{ 'pavel.smahel@tiscali.cz'|skryt_email }}</a></li>
+            <li class="kt2__r"><div class="kt2__w"><b>SMX Racing Team</b><span>soustředění a přihlášky</span></div><a class="kt2__num kt2__num--m" href="{{ 'mailto:smx.racing@seznam.cz'|skryt_email }}">{{ 'smx.racing@seznam.cz'|skryt_email }}</a></li>
+              </ul>
+          <div class="kt2__socs">
+            <div class="zs__head"><h2 class="display h2">Sociální sítě</h2></div>
+            <div class="kt2__soc">
+            <a href="https://www.facebook.com/Rudnickarokle" target="_blank" rel="noopener noreferrer" aria-label="Rudnická rokle na Facebooku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/rudnickarokle/" target="_blank" rel="noopener noreferrer" aria-label="Rudnická rokle na Instagramu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+            </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section loc5 section--flush" aria-label="Kudy k nám">
+      <div class="wrap">
+        <svg class="loc5__word" viewBox="0 0 1000 127" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><text x="24" y="126" textLength="958" lengthAdjust="spacing" transform="skewX(-8)">RUDNICKÁ ROKLE</text></svg>
+        <div class="kt2__top2"><h2 class="display h2">Kudy k nám</h2></div>
+            <div class="kt2__alert" role="note">
+              <svg class="kt2__alert-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <div>
+                <strong>Upozornění</strong>
+                <p><span>Na trať jezděte jen okolo prodejny COOP.</span><span>Nevjíždějte na pole, louky ani do lesů.</span></p>
+              </div>
+            </div>
+        <div class="loc5__in">
+          <div class="loc5__txt">
+            <p class="lead">Mezi Červenou výšinou a Sovím vrchem, nad obcí Rudník u Trutnova. Přírodní motokrosová dráha leží v rokli nad obcí Rudník. Areál je otevřený pro tréninky v úterý, čtvrtek a pátek od 14:00 do 18:30 a v sobotu od 10:00 do 18:30, v ostatní dny se dá trénink domluvit telefonicky.</p>
+            <dl class="loc5__facts">
+              <div><dt>Okres</dt><dd>Trutnov</dd></div>
+              <div><dt>GPS</dt><dd>50°34'N, 15°44'E</dd></div>
+              <div><dt>Adresa</dt><dd>Rudník č. p. 313</dd></div>
+            </dl>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=50.57232,15.73394" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Otevřít v mapách</a>
+          </div>
+          <div class="kt2__mapcol">
+          <div class="loc5__map">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=15.71194%2C50.56132%2C15.75594%2C50.58332&amp;layer=mapnik&amp;marker=50.57232%2C15.73394" title="Mapa motokrosového areálu Rudnická rokle" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <a class="loc3__btn" href="https://www.google.com/maps/search/?api=1&amp;query=50.57232,15.73394" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Zobrazit přesnou polohu</a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endblock %}
+{% block scripts %}
+  <script src="{{ theme_url }}/assets/js/kontakt.js"></script>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Web je v údržbě | Rudnická rokle</title>
+<link rel="icon" href="{{BASE}}/user/themes/rudnicka/assets/images/logo-clean.png">
+<style>
+@font-face { font-family: 'Archivo'; font-weight: 300 900; font-stretch: 62% 125%; font-display: swap; src: url({{BASE}}/user/themes/rudnicka/assets/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-weight: 300 900; font-stretch: 62% 125%; font-display: swap; src: url({{BASE}}/user/themes/rudnicka/assets/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url({{BASE}}/user/themes/rudnicka/assets/fonts/jetbrains-mono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url({{BASE}}/user/themes/rudnicka/assets/fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+:root { --ink: #15100d; --text-2: #5a4d44; --red: #e24427; --red-btn: #cf3a1e; --red-btn-hover: #b83017; --red-text: #b83017; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+html { background: #f2ebe3; }
+body { background: #f2ebe3; color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; display: flex; flex-direction: column; border-bottom: 4px solid var(--red); -webkit-font-smoothing: antialiased; }
+.deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.dots { background: radial-gradient(circle at 1px 1px, rgba(21,16,13,.10) 1px, transparent 0) 0 0 / 4px 4px; -webkit-mask-image: linear-gradient(135deg, transparent 20%, #000 100%); mask-image: linear-gradient(135deg, transparent 20%, #000 100%); }
+.rings { background: repeating-radial-gradient(circle at 96% -6%, transparent 0 78px, rgba(21,16,13,.13) 78px 79px); -webkit-mask-image: radial-gradient(70% 90% at 96% 0%, #000, transparent 75%); mask-image: radial-gradient(70% 90% at 96% 0%, #000, transparent 75%); }
+.ruler { position: fixed; z-index: 1; right: 0; top: 50%; transform: translateY(-50%); width: 22px; height: min(58vh, 560px); pointer-events: none; opacity: .6; background: repeating-linear-gradient(180deg, rgba(21,16,13,.95) 0 1px, transparent 1px 60px) right / 100% 100% no-repeat, repeating-linear-gradient(180deg, rgba(21,16,13,.7) 0 1px, transparent 1px 12px) right / 45% 100% no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.ruler::after { content: ""; position: absolute; right: 0; top: 50%; width: 100%; height: 2px; background: var(--red); transform: translateY(-1px); }
+header, main, footer { position: relative; z-index: 2; }
+.t { display: flex; align-items: center; gap: 12px; }
+.t::before { content: ""; width: 10px; height: 22px; background: var(--red); transform: skewX(-18deg); flex: none; }
+.rule { display: grid; grid-template-columns: repeat(8, 14px); width: max-content; margin: 0 0 28px 8px; transform: skewX(-22deg); outline: 1px solid rgba(21,16,13,.25); outline-offset: -1px; }
+.rule i { display: block; width: 14px; height: 14px; }
+.rule i:nth-child(odd):nth-child(-n+8), .rule i:nth-child(n+9):nth-child(even) { background: var(--ink); }
+.rule i:nth-child(1), .rule i:nth-child(10) { background: var(--red) !important; }
+@media (max-width: 960px) { .ruler { display: none; } }
+@media (max-width: 640px) { .rule { grid-template-columns: repeat(8, 10px); } .rule i { width: 10px; height: 10px; } }
+header { padding: 28px 24px; }
+header img { width: 72px; height: 72px; display: block; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.t { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 20px; }
+h1 { font-size: clamp(56px, 13vw, 168px); font-weight: 800; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; transform: skewX(-8deg); transform-origin: 0 100%; text-wrap: balance; margin-bottom: 28px; }
+h1 span { color: var(--red); }
+p { font-size: 19px; line-height: 1.5; max-width: 560px; color: var(--text-2); text-wrap: pretty; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 28px; margin-top: 36px; width: fit-content; background: var(--red-btn); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.btn:hover { background: var(--red-btn-hover); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+footer { padding: 24px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+@media (max-width: 640px) { header { padding: 20px 16px; } main { padding: 16px; } p { font-size: 17px; } .btn { width: 100%; justify-content: center; } footer { padding: 20px 16px; } }
+@media (prefers-reduced-motion: no-preference) { main > * { animation: in 300ms var(--ease) both; } main > :nth-child(2) { animation-delay: 50ms; } main > :nth-child(3) { animation-delay: 100ms; } main > :nth-child(4) { animation-delay: 150ms; } @keyframes in { from { opacity: 0; translate: 0 8px; } } }
+</style>
+</head>
+<body>
+<div class="deco dots" aria-hidden="true"></div>
+<div class="deco rings" aria-hidden="true"></div>
+<div class="ruler" aria-hidden="true"></div>
+<header><img src="{{BASE}}/user/themes/rudnicka/assets/images/logo-clean.png" width="72" height="72" alt="Rudnická rokle"></header>
+<main>
+  <div class="t">Stránka je dočasně vypnutá</div>
+  <h1>Web je <span>v&nbsp;údržbě</span></h1>
+  <p>Něco tu upravujeme. Za chvíli jsme zpátky. Na tréninky a ostatní informace se zeptejte telefonicky.</p>
+  <a class="btn" href="tel:+420734579111">Zavolat +420 734 579 111</a>
+</main>
+</body>
+</html>

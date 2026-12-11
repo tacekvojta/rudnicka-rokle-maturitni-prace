@@ -1,0 +1,29 @@
+{% extends 'partials/base.html.twig' %}
+{# Chybová stránka 404 („stránka neexistuje“), používá ji plugin „error“. Bez menu, patičky a animací. #}
+{% set active = '' %}
+{% set body_class = 'e404-page' %}
+{% set bez_menu = true %}
+{% block meta %}
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Stránka, kterou hledáte, na webu Rudnické rokle neexistuje.">
+  <title>Stránka nenalezena | Rudnická rokle</title>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/error.css', 90) %}
+{% endblock %}
+{% block main %}
+    <section class="nf" aria-labelledby="nf-t">
+      <p class="nf__bg" aria-hidden="true">404</p>
+      <div class="nf__top">
+        <a href="{{ base_url_relative }}/" class="nf__logo"><img src="{{ theme_url }}/assets/images/logo-160.webp" alt="Rudnická rokle, úvodní stránka" width="84" height="84"></a>
+        <p class="nf__code">Chyba <b>404</b></p>
+      </div>
+
+      <h1 class="nf__t" id="nf-t"><span class="nf__l"><span class="nf__w">Tady</span> <span class="nf__w">trať</span></span> <span class="nf__l">končí<span class="nf__dot">.</span></span></h1>
+
+      <div class="nf__bottom">
+        <p class="nf__p">Stránka, kterou hledáte, neexistuje. Odkaz je nejspíš starý, nebo je v&nbsp;adrese překlep.</p>
+        <a href="{{ base_url_relative }}/" class="btn btn--race nf__btn">Zpět na úvod <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+{% endblock %}

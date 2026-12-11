@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design manuál — Rudnická rokle</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/zavody.css">
+  <link rel="stylesheet" href="assets/css/treninky.css">
+  <link rel="stylesheet" href="assets/css/trat.css">
+  <link rel="stylesheet" href="assets/css/aktuality.css">
+  <link rel="stylesheet" href="assets/css/aktualita.css">
+  <link rel="stylesheet" href="assets/css/kontakt.css">
+  <style>
+    /* jen prezentace manuálu; komponenty níže používají skutečné třídy z global.css a stránkových stylů */
+    body.man { background: var(--sand); overflow-x: hidden; }
+    .m-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .m-top { position: sticky; top: 0; z-index: 50; background: rgba(21,16,13,.96); color: #fff; border-bottom: 3px solid var(--red-btn); }
+    .m-top .m-wrap { display: flex; gap: 22px; align-items: center; height: 56px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .m-top b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-right: 8px; }
+    .m-top a { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+    .m-top a:hover { color: #fff; }
+    .m-hero { padding: 72px 0 40px; }
+    .m-hero p { max-width: 44rem; font-size: 19px; line-height: 29px; color: var(--text-2); margin-top: 18px; }
+    .m-sec { padding: 56px 0; border-top: 1px solid var(--hair); }
+    .m-sec h2 { font-size: clamp(30px, 4vw, 52px); margin-bottom: 8px; }
+    .m-sec > .m-wrap > p.m-lead { max-width: 46rem; color: var(--text-2); margin-bottom: 32px; }
+    .m-grid { display: grid; gap: 20px; }
+    .m-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .m-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .m-grid.c2, .m-grid.c3, .m-grid.c4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .m-grid.c2, .m-grid.c3, .m-grid.c4 { grid-template-columns: 1fr; } .m-wrap { padding: 0 20px; } }
+    .m-card { background: var(--card); border: 1px solid var(--hair); border-radius: 20px; padding: 24px; }
+    .m-card h3 { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+    .m-card p, .m-card li { font-size: 15px; line-height: 23px; color: var(--text-2); }
+    .m-card ul { list-style: disc; padding-left: 18px; display: grid; gap: 6px; }
+    code, .code { font-family: var(--f-mono); font-size: 12.5px; background: rgba(28,20,16,.07); padding: 2px 6px; }
+    .sw { border-radius: 16px; overflow: hidden; border: 1px solid var(--hair); background: #fff; }
+    .sw i { display: block; height: 86px; }
+    .sw div { padding: 12px 14px; font-size: 13px; line-height: 19px; }
+    .sw b { display: block; font-size: 14px; }
+    .sw span { font-family: var(--f-mono); font-size: 12px; color: var(--text-3); }
+    .m-do, .m-dont { display: grid; gap: 8px; }
+    .m-do li::marker { color: #2f8a4d; } .m-dont li::marker { color: var(--red-btn); }
+    .demo { background: var(--card); border: 1px solid var(--hair); border-radius: 20px; padding: 28px; }
+    .demo.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .demo small.cap { display: block; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin-top: 16px; }
+    .demo.dark small.cap { color: rgba(255,255,255,.55); }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    /* ukázky hlavičky (zjednodušené mockupy skutečného stavu) */
+    .hm { position: relative; height: 150px; border-radius: 16px; overflow: hidden; }
+    .hm--top { background: linear-gradient(135deg, #3a2b22, #15100d 55%, #4a3326); }
+    .hm--top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 78px; background: linear-gradient(180deg, rgba(10,8,7,.6), rgba(10,8,7,0)); }
+    .hm--scroll { background: var(--sand); }
+    .hm__bar { white-space: nowrap; position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; gap: 22px; padding: 0 28px; font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .hm--top .hm__bar { color: #fff; height: 78px; }
+    .hm--scroll .hm__bar { background: #fff; border-bottom: 3px solid #f2381d; box-shadow: 0 1px 6px rgba(242,56,29,.4); color: rgba(21,16,13,.75); }
+    .hm__bar em { font-style: normal; font-family: var(--f-mono); font-size: 9.5px; opacity: .55; margin-right: 6px; }
+    .hm__bar .on { position: relative; color: inherit; }
+    .hm__bar .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--red); }
+    .hm__cta { margin-left: auto; background: var(--red-btn); color: #fff; padding: 12px 20px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); }
+    .hm__logo { width: 50px; height: 50px; border-radius: 50%; }
+    .hm--scroll .hm__logo { width: 70px; height: 70px; background: #fff; box-shadow: 0 0 0 4px #fff; position: relative; margin-top: 8px; align-self: flex-start; }
+    .hm--scroll .hm__logo::after { content: ""; position: absolute; inset: -7px; border: 3px solid #f2381d; border-radius: 50%; clip-path: inset(calc(50% + 11px) -20px -20px -20px); }
+    .hm .hm__logo img { width: 100%; height: 100%; border-radius: 50%; }
+    .ruler-demo { position: relative; height: 160px; background: #2b211b; border-radius: 16px; overflow: hidden; }
+    .ruler-demo .stage__ruler { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 140px; width: 22px; opacity: .8; background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,.95) 0 1px, transparent 1px 60px) right / 100% 100% no-repeat,
+      repeating-linear-gradient(180deg, rgba(255,255,255,.7) 0 1px, transparent 1px 12px) right / 45% 100% no-repeat; }
+    .ruler-demo .stage__ruler::after { content: ""; position: absolute; right: 0; top: 50%; width: 100%; height: 2px; background: #e24427; }
+    .arcs-demo { position: relative; height: 210px; background: #2b211b; border-radius: 16px; overflow: hidden; }
+    .arcs-demo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .grain-demo { position: relative; height: 130px; background: linear-gradient(135deg, #3a2b22, #15100d); border-radius: 16px; overflow: hidden; }
+    .grain-demo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.09) 1px, transparent 0) 0 0 / 3px 3px; }
+    .t-spec { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+    .t-spec:last-child { border-bottom: 0; }
+    .t-spec .k { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+    @media (max-width: 640px) { .t-spec { grid-template-columns: 1fr; } }
+    .sp { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+    .sp div { background: var(--red); }
+    .sp span { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--text-3); margin-top: 6px; }
+    table.m-t { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.m-t th, table.m-t td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+    table.m-t th { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 500; }
+    .m-foot { padding: 40px 0 64px; color: var(--text-3); font-size: 14px; }
+  </style>
+</head>
+<body class="man">
+
+<div class="m-top">
+  <div class="m-wrap">
+    <b>Design manuál</b>
+    <a href="#principy">Principy</a><a href="#barvy">Barvy</a><a href="#typo">Typografie</a><a href="#tvary">Tvary</a><a href="#tlacitka">Tlačítka</a><a href="#motivy">Motivy</a><a href="#hlavicka">Hlavička</a><a href="#hero">Hero</a><a href="#rozlozeni">Start</a><a href="#stranky">Podstránky</a><a href="#komponenty">Komponenty</a><a href="#mobil">Mobil</a><a href="#udrzba">Údržba</a><a href="#wireframy">Wireframy</a><a href="#pohyb">Pohyb</a><a href="#obsah">Obsah</a><a href="#grav">Grav</a><a href="#soubory">Soubory</a>
+  </div>
+</div>
+
+<header class="m-hero">
+  <div class="m-wrap">
+    <h1 class="display" style="font-size: clamp(56px, 9vw, 128px);">Rudnická <span style="color: var(--red);">rokle</span></h1>
+    <p><strong>Design manuál webu.</strong> Popisuje aktuální schválený stav všech sedmi stránek: Start, Závody, Tréninky, O trati, Aktuality, detail aktuality a Kontakt. Všechny sdílejí společné styly <code>assets/css/global.css</code> a skript <code>assets/js/global.js</code>, každá má navíc vlastní CSS a případně JS. Manuál zahrnuje také mobilní verzi, stránku Údržba a administraci v Gravu. Ukázky níže používají skutečné třídy. <strong>Verze 2.0, listopad 2026.</strong></p>
+  </div>
+</header>
+
+<section class="m-sec" id="principy">
+  <div class="m-wrap">
+    <h2 class="display">Principy</h2>
+    <p class="m-lead">Web reprezentuje trať a informuje. Neprodává tréninky ani lístky. Působí jako závodní den: rychlost, červená hlína, jedna červená z loga.</p>
+    <div class="m-grid c3">
+      <div class="m-card"><h3>Co web je</h3><ul class="m-do"><li>Informativní: trať, závody, aktuality, kontakt.</li><li>Čitelný pro diváka i pro jezdce.</li><li>Moderní, přehledný, čistý, nechaotický.</li><li>Multipage, bez rolovacích tlačítek a kotev.</li></ul></div>
+      <div class="m-card"><h3>Co web není</h3><ul class="m-dont"><li>Žádné prodejní CTA a ceny na úvodu.</li><li>Žádné „plakáty“ ani závodní tabule.</li><li>Žádný generický SaaS vzhled.</li><li>Nestaví se na proběhlém závodě.</li></ul></div>
+      <div class="m-card"><h3>Pravidla uživatele</h3><ul><li>Hover jen tam, kde se dá kliknout.</li><li>Pohyb jen přes systémové „omezit pohyb“, bez vlastního přepínače.</li><li>Žádné eyebrowy nad nadpisy a žádné červené štítky.</li><li>Žádné černé bloky mimo patičku a záměrné tmavé plochy.</li><li>Neumisťovat vymyšlený obsah, brát ho ze starého webu a plakátů. Ukázkový obsah označit (DEMO).</li><li>Všechna tlačítka hranatá, obrysová jsou černobílá, hover jen na kliknutelném.</li><li>Detail aktuality je vždy nadpis, podnadpis a čistý text. Program, vstupné a plakáty se píšou jako text, fotky jsou jen volitelné.</li><li>Tlačítko zpět vrací tam, odkud čtenář přišel (Start nebo Aktuality).</li><li>Overlay logo na pozadí je na Kontaktu vypnuté.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="barvy">
+  <div class="m-wrap">
+    <h2 class="display">Barvy</h2>
+    <p class="m-lead">Teplé neutrály a jediná červená. Žádná žlutá. Neon na červené jen u linky menu po scrollu.</p>
+    <div class="m-grid c4">
+      <div class="sw"><i style="background:#f2ebe3"></i><div><b>Písková</b><span>--sand #f2ebe3</span><br>Pozadí stránky</div></div>
+      <div class="sw"><i style="background:#fbf7f2"></i><div><b>Karta</b><span>--card #fbf7f2</span><br>Karty, světlé plochy</div></div>
+      <div class="sw"><i style="background:#e8ddd0"></i><div><b>Písková 2</b><span>--sand-2 #e8ddd0</span><br>Zástupné pozadí obrázků</div></div>
+      <div class="sw"><i style="background:#1c1410"></i><div><b>Text</b><span>--text #1c1410</span><br>Hlavní text na světlém</div></div>
+      <div class="sw"><i style="background:#15100d"></i><div><b>Inkoust</b><span>--ink #15100d</span><br>Patička, tmavé plochy</div></div>
+      <div class="sw"><i style="background:#211813"></i><div><b>Inkoust 2</b><span>--ink-2 #211813</span><br>Vrstvy na tmavém</div></div>
+      <div class="sw"><i style="background:#e24427"></i><div><b>Červená</b><span>--red #e24427</span><br>Akcent, rysky, motiv</div></div>
+      <div class="sw"><i style="background:#cf3a1e"></i><div><b>Červená tlačítko</b><span>--red-btn #cf3a1e</span><br>Hover: #b83017</div></div>
+      <div class="sw"><i style="background:#b83017"></i><div><b>Červená text</b><span>--red-text #b83017</span><br>Červený text na světlém (kontrast)</div></div>
+      <div class="sw"><i style="background:#5a4d44"></i><div><b>Text 2</b><span>--text-2 #5a4d44</span><br>Perexy, popisky</div></div>
+      <div class="sw"><i style="background:#6f6258"></i><div><b>Text 3</b><span>--text-3 #6f6258</span><br>Drobné popisky</div></div>
+      <div class="sw"><i style="background:#f2381d"></i><div><b>Linka menu</b><span>#f2381d</span><br>Jen spodní linka lišty po scrollu</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="typo">
+  <div class="m-wrap">
+    <h2 class="display">Typografie</h2>
+    <p class="m-lead">Dvě písma. Archivo (variabilní, šířka 62–125, tloušťka 300–900) a JetBrains Mono pro čísla a drobné popisky.</p>
+    <div class="demo">
+      <div class="t-spec"><span class="k">Display</span><div class="display" style="font-size: clamp(40px, 6vw, 84px);">Objevte rokli</div></div>
+      <div class="t-spec"><span class="k">Pravidla</span><div>Váha 800, <code>font-stretch: 62%</code>, velká písmena, <code>skewX(-8deg)</code> od levé spodní hrany, řádkování 1,04 (u h2 1,06), <code>letter-spacing: -0.01em</code>. Nadpis hero <code>clamp(60px, min(11.5vw, 22vh), 250px)</code>.</div></div>
+      <div class="t-spec"><span class="k">Nadpis sekce</span><div class="display" style="font-size: 40px;">Co u nás najdete</div></div>
+      <div class="t-spec"><span class="k">Text</span><div style="font-size:16px;line-height:24px;">Archivo 16/24, barva <code>--text</code>. Perex 17–19 px, <code>--text-2</code>. V hero se perex škáluje <code>clamp(17px, 0.45vw + 12px, 28px)</code>.</div></div>
+      <div class="t-spec"><span class="k">Mono</span><div style="font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;">01 Start · od roku 1966 · 50.572° N</div></div>
+      <div class="t-spec"><span class="k">Odkazy menu</span><div style="font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;">Závody · Tréninky · O trati</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="tvary">
+  <div class="m-wrap">
+    <h2 class="display">Tvary</h2>
+    <p class="m-lead">Obsah je zaoblený (karty, fotky, mapa). Ovládací prvky jsou hranaté a mají závodní seříznutý roh.</p>
+    <div class="m-grid c4">
+      <div class="m-card"><h3>Karta</h3><p>Rádius 24 px (<code>--r-card</code>).</p></div>
+      <div class="m-card"><h3>Velká karta</h3><p>Rádius 32 px (<code>--r-big</code>): rozcestník, fotky, mapa.</p></div>
+      <div class="m-card" style="border-radius:0"><h3>Tlačítko</h3><p>Rádius 0. Všechna tlačítka jsou hranatá, včetně šipek aktualit a tlačítka na mapě.</p></div>
+      <div class="m-card"><h3>Seříznutý roh</h3><p>Dolní pravý roh 12–14 px (<code>clip-path</code>). Kontakt v menu a bílé tlačítko v hero.</p></div>
+    </div>
+    <div class="m-grid c2" style="margin-top:20px;">
+      <div class="m-card"><h3>Mezery mezi sekcemi</h3><div class="sp"><div style="width:44px;height:112px"></div><div style="width:44px;height:72px"></div><div style="width:44px;height:12px"></div></div><p style="margin-top:12px;">Mezi sekcemi 112 px (mobil 72 px), horní okraj bez přidávání: <code>padding-top: 0; padding-bottom: 112px</code>. Rozcestník těsně pod hero (12 px). Poslední sekce bez spodní mezery, nápis je nalepený na šachovnici.</p></div>
+      <div class="m-card"><h3>Šířka obsahu</h3><p><code>--container: clamp(1200px, 78vw, 1920px)</code> pro sekce, <code>--container-wide: clamp(1360px, 88vw, 2100px)</code> pro hlavičku a hero. Postranní okraje <code>clamp(20px, 2.4vw, 56px)</code>. Odkazy menu začínají na levé ose hero textu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="tlacitka">
+  <div class="m-wrap">
+    <h2 class="display">Tlačítka</h2>
+    <p class="m-lead">Velká písmena, váha 700, rozestup 0,04–0,1 em, výška 52 px (v hero menší, škáluje se).</p>
+    <div class="m-grid c2">
+      <div class="demo">
+        <div class="row">
+          <a href="#" class="btn btn--sq-red">Závody</a>
+          <a href="#" class="btn btn--primary">Primární</a>
+          <a href="#" class="btn btn--outline">Obrys</a>
+        </div>
+        <small class="cap">Červené plné (hranaté) · primární · obrys na světlém</small>
+      </div>
+      <div class="demo dark">
+        <div class="row">
+          <a href="#" class="btn btn--sq-red">Závody</a>
+          <a href="#" class="btn btn--race btn--race-light">Aktuality</a>
+          <a href="#" class="btn btn--ghost">Duch</a>
+        </div>
+        <small class="cap">Hero: červené hranaté + bílé se seříznutým rohem</small>
+      </div>
+    </div>
+    <div class="m-grid c3" style="margin-top:20px;">
+      <div class="m-card"><h3>Hover</h3><p>Červená: tmavší <code>#b83017</code>. Bílé: jemně do krémové <code>#ece3d9</code>, nikdy agresivní. Obrys se plní. 150 ms, <code>--ease</code>. Hover nikdy na neklikací prvky.</p></div>
+      <div class="m-card"><h3>Pozice</h3><p>V hero pod perexem, vlevo, dvě tlačítka: Závody (červené), Aktuality (bílé). Kontakt je červené seříznuté v menu vpravo.</p></div>
+      <div class="m-card"><h3>Zákaz</h3><ul class="m-dont"><li>Žádná kulatá tlačítka.</li><li>Žádné „koupit“ a „rezervovat“ na úvodu.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="motivy">
+  <div class="m-wrap">
+    <h2 class="display">Motivy a overlay</h2>
+    <p class="m-lead">Drobné závodní prvky. Používají se střídmě, nikdy nezakrývají obsah a nemají funkci, jen atmosféru.</p>
+    <div class="m-grid c2">
+      <div class="demo">
+        <h2 class="display h2" style="font-size: 52px; margin: 0 0 8px;">Aktuality</h2>
+        <small class="cap">Značka u nadpisu: šikmý blok (−22°) se třemi pruhy červená / černá / bílá, šířka 0,2 em, výška 0,26–0,28 em, na účaří nadpisu, odsazení nadpisu 0,34 em. Nikdy u posledního nadpisu (Kde leží trať) ani u úvodu podstránek.</small>
+      </div>
+      <div class="demo">
+        <div class="check" style="border-radius:6px;"></div>
+        <small class="cap">Kostkovaný cílový pruh 20 px. Dělí obsah od patičky. Nápis „Rudnická rokle“ se opírá přesně o jeho horní hranu.</small>
+      </div>
+      <div class="demo dark">
+        <div class="ruler-demo"><div class="stage__ruler"></div></div>
+        <small class="cap">Pravítko u pravého okraje hero: rysky po 12 px, dlouhé po 60 px, uprostřed červená rýha, bílá s průhledností, plynule mizí nahoře a dole.</small>
+      </div>
+      <div class="demo dark">
+        <div class="arcs-demo">
+          <svg viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none"><g stroke="rgba(255,255,255,.45)" stroke-width="1" vector-effect="non-scaling-stroke">
+            <path d="M 1000,0 C 800,260 520,520 -20,720" /><path d="M 1000,90 C 840,330 560,560 40,720" opacity=".8"/><path d="M 1000,190 C 880,380 620,590 120,730" opacity=".6"/>
+          </g></svg>
+        </div>
+        <small class="cap">Vrstevnice: soustředné oblouky z pravého horního rohu do levého dolního, prohnuté k pravému dolnímu. Čím blíž k okraji, tím slabší (radiální průhlednost v obrysu). Pomalý posun 40 s, jen při povoleném pohybu. Nezakrývají text.</small>
+      </div>
+      <div class="demo dark">
+        <div class="grain-demo"></div>
+        <small class="cap">Zrno: tečky 1 px v rastru 3 px, bílá 9 %. Přes celé hero včetně fade, pod fade vrstvou.</small>
+      </div>
+      <div class="demo">
+        <div style="position:relative;height:150px;overflow:hidden;border-radius:12px;background:var(--sand);border:1px solid var(--hair);"><img src="assets/images/logo-clean.png" alt="" style="position:absolute;right:-20px;top:-40px;width:300px;height:300px;opacity:.1;filter:grayscale(1) contrast(1.2);"></div>
+        <small class="cap">Logo v pozadí stránky: šedé, průhlednost 10 %, 1500 px, pravý okraj na 44 % šířky, od 36 % výšky, přes sekce (ne oříznuté). Za obsahem.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="hlavicka">
+  <div class="m-wrap">
+    <h2 class="display">Hlavička</h2>
+    <p class="m-lead">PC: odkazy zleva na ose hero textu, vpravo červené Kontakt a logo. Mobil: logo + „Menu“ (hamburger), celoobrazovkové menu.</p>
+    <div class="m-grid" style="grid-template-columns:1fr;">
+      <div class="demo dark">
+        <div class="hm hm--top"><div class="hm__bar"><span class="on"><em>01</em>Start</span><span><em>02</em>Závody</span><span><em>03</em>Tréninky</span><span><em>04</em>O trati</span><span><em>05</em>Aktuality</span><span class="hm__cta">Kontakt →</span><span class="hm__logo"><img src="assets/images/logo-clean.png" alt=""></span></div></div>
+        <small class="cap">Nahoře: průhledná s tmavým přechodem, bílé odkazy. Logo 62 px na ose tlačítka Kontakt.</small>
+      </div>
+      <div class="demo">
+        <div class="hm hm--scroll"><div class="hm__bar"><span class="on"><em>01</em>Start</span><span><em>02</em>Závody</span><span><em>03</em>Tréninky</span><span><em>04</em>O trati</span><span><em>05</em>Aktuality</span><span class="hm__cta">Kontakt →</span><span class="hm__logo"><img src="assets/images/logo-clean.png" alt=""></span></div></div>
+        <small class="cap">Po scrollu (&gt; 32 px): bílá lišta 64 px, spodní červená linka 3 px, logo 80 px jako medailon na lince. Linka ho obtéká dolním obloukem.</small>
+      </div>
+    </div>
+    <table class="m-t" style="margin-top:24px;">
+      <tr><th>Prvek</th><th>Pravidlo</th></tr>
+      <tr><td>Číslování</td><td>01–05 mono 10 px před odkazem (CSS counter na <code>.hdr__bar</code>). Skryté pod 1180 px.</td></tr>
+      <tr><td>Aktivní stránka</td><td>Červená čárka pod odkazem, vysunutá zleva (260 ms). Stejně hover.</td></tr>
+      <tr><td>Kontakt</td><td>Červené, seříznutý roh 12 px, výška 46 px (po scrollu 42 px). Pořadí v řadě: odkazy · Kontakt · logo.</td></tr>
+      <tr><td>Mobil</td><td>Hamburger (tři čárky různé délky) + celoobrazovkové tmavé menu: obří odkazy 01–06, vrstevnicový vzor, dole adresa, Facebook, e-mail. Zavření křížkem, Esc, klik na odkaz.</td></tr>
+      <tr><td>Podstránky</td><td>Hlavička má vždy <code>is-solid</code> (bílá lišta), aktivní odkaz podle stránky.</td></tr>
+      <tr><td>Zákaz</td><td>Telefon v menu, plná černá lišta, kapsle, plovoucí prvky nad obsahem.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="m-sec" id="hero">
+  <div class="m-wrap">
+    <h2 class="display">Hero</h2>
+    <p class="m-lead">Video přes celou plochu, text vlevo na středu první obrazovky, čisté při načtení, fade se objeví až po scrollu.</p>
+    <div class="m-grid c2">
+      <div class="m-card"><h3>Stavba</h3><ul><li>Video ve čtyřech souborech (25 s, bez zvuku, smyčka se stmíváním na konci): počítač <code>hero-av1.mp4</code> (AV1, 1920×1080, 3,9 MB) a záloha <code>hero.mp4</code> (H.264, 1600×900, 4,3 MB), mobil <code>hero-m-av1.mp4</code> (AV1, 1280×720, 1,9 MB) a <code>hero-m.mp4</code> (H.264, 960×540, 2,5 MB). Skript vybere AV1, když ho prohlížeč umí. <code>object-fit: cover</code>, bez ořezového zvětšení. Zdroj: úsek 0:38–1:08 videa Český motokros, záběry 0,9–3,5 s, 7,1–10,8 s a 13,7–32 s, jemně odšuměný (hqdn3d), <code>faststart</code>.</li><li>Tmavá vrstva zleva a shora pro čitelnost textu.</li><li>Hero je o 190 px vyšší než okno. Spodní fade do písková (190 px, 9 stupňů) leží pod ohybem, při načtení není vidět.</li><li>Obsah: nadpis „Rudnická / rokle“ (rokle červeně) + „od roku 1966“ drobně u druhého řádku, perex, tlačítka.</li></ul></div>
+      <div class="m-card"><h3>Škálování</h3><ul><li>Nadpis <code>clamp(60px, min(11.5vw, 22vh), 250px)</code>.</li><li>Perex a tlačítka plynule podle šířky okna (viz Typografie).</li><li>Na mobilu nadpis <code>clamp(56px, 15vw, 120px)</code>, pravítko a vrstevnice skryté / posunuté.</li></ul></div>
+      <div class="m-card"><h3>Overlay hero</h3><ul><li>Rysky u pravého okraje.</li><li>Vrstevnice z pravého horního do levého dolního rohu.</li><li>Zrno 3 px, 9 %.</li><li>Červená záře v pravém horním rohu (16 %) a slabší vlevo dole (8 %), přes celé hero.</li><li>Žádné popisky, souřadnice, rohové značky ani stav areálu.</li></ul></div>
+      <div class="m-card"><h3>Hero podstránek (<code>.zh</code>)</h3><ul><li>Černobílá fotka (<code>grayscale</code>, tmavý tint, zrno 3 px), výška <code>clamp(400px, 35vw, 680px)</code>, pod ní mezera 56 px.</li><li>Obří nadpis stránky vlevo dole, bílý, váha 800, úzká šířka, uprostřed jen název (Závody, Tréninky, O trati, Aktuality, Kontakt).</li><li>Vrstevnicové oblouky vpravo (<code>.zh__atmos</code>), bez pravítka a bez popisků.</li><li>Fotka musí ukazovat jezdce, výřez řeší <code>object-position</code>.</li></ul></div>
+      <div class="m-card"><h3>Hero detailu aktuality (<code>.ar5__mast</code>)</h3><ul><li>Tmavá hlavička přes celou šířku, šikmý spodní řez.</li><li>Fotka jezdce vpravo, celá (neořezaná), vlevo plynule do tmy, přes ni oblouky a zrno.</li><li>Datum, nadpis (bez zešikmení), podnadpis a tlačítko zpět na jedné svislici.</li></ul></div>
+      <div class="m-card"><h3>Vstupní pohyb</h3><ul><li>Nadpis, perex a tlačítka vyjedou o 28 px nahoru se zpožděním 0,15 / 0,7 / 0,85 s.</li><li>Video se pomalu přiblíží z 1,34 na 1,26 za 2,4 s.</li><li>Rysky se objeví po 1,1–1,5 s.</li><li>Při systémovém „omezit pohyb“ se nic nepřehrává.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="rozlozeni">
+  <div class="m-wrap">
+    <h2 class="display">Rozložení stránky Start</h2>
+    <table class="m-t">
+      <tr><th>#</th><th>Sekce</th><th>Poznámka</th></tr>
+      <tr><td>1</td><td>Hero</td><td>Viz výše.</td></tr>
+      <tr><td>2</td><td>Objevte rokli</td><td>Rozcestník, 3 fotokarty 4:5 (Závody, Tréninky, O trati) s názvem a krátkým podtitulem. Závody mají přednost, proto první.</td></tr>
+      <tr><td>3</td><td>Co u nás najdete</td><td>Šest položek s ikonami (lucide), tenká černá horní linka, nadpis + krátký text.</td></tr>
+      <tr><td>4</td><td>Aktuality</td><td>Řada karet 3 vedle sebe, šipky vpravo nahoře, bez ručního posunu (jen šipky, rAF 620 ms). Datum na kartě je vždy datum zveřejnění. Odkaz „Všechny aktuality“ obrysem.</td></tr>
+      <tr><td>5</td><td>Kde leží trať</td><td>Vlevo text, fakta (okres, GPS), obrys tlačítko „Kontakt a příjezd“. Vpravo mapa ČR s bodem, tlačítko „Zobrazit přesnou polohu“. Pod tím obrysový nápis RUDNICKÁ ROKLE přes celou šířku, spodek přesně na šachovnici. Bez značky u nadpisu.</td></tr>
+      <tr><td>6</td><td>Šachovnice + patička</td><td>Tmavá patička: logo a název, navigace, Facebook a e-mail vedle sebe (10 px), adresa, hodiny, GPS, tenký spodní řádek s © a „Created by tacekdesign.com“. Bez telefonu a bez sponzorů.</td></tr>
+    </table>
+    <p style="margin-top:16px; color:var(--text-2);">Sponzoři žijí na stránce O trati (šedá monochromatická loga, červený spodní okraj).</p>
+  </div>
+</section>
+
+<section class="m-sec" id="stranky">
+  <div class="m-wrap">
+    <h2 class="display">Rozložení podstránek</h2>
+    <p class="m-lead">Každá podstránka: hero <code>.zh</code>, sekce s nadpisem, obrysový nápis RUDNICKÁ ROKLE, šachovnice a patička. Nadpisy sekcí jsou velké, bez značek.</p>
+    <table class="m-t">
+      <tr><th>Stránka</th><th>Sekce (shora dolů)</th></tr>
+      <tr><td><strong>Závody</strong></td><td>Hero · <em>Nadcházející</em> (datum, název, popis, tři bloky Program dne / Vstupné / Pro jezdce, plakát; bez termínu text „Termíny nových závodů budou oznámeny“) · <em>Archiv</em> (řada karet s fotkou, šipky, odkaz na výsledky casomeric.cz).</td></tr>
+      <tr><td><strong>Tréninky</strong></td><td>Hero · <em>Ceník</em> (tři fotokarty Dospělí / Ženy / Děti do 80 ccm s velkou cenou) · <em>Tréninkové dny</em> (řádky dnů a časů, vpravo poznámka a telefony) · <em>SMX soustředění</em> (fotka, datum, popis, údaje, tlačítka Stáhnout přihlášku a Obchodní podmínky, e-mail přihlášky).</td></tr>
+      <tr><td><strong>O trati</strong></td><td>Hero · <em>Trať</em> (text + svislá fotka, tři čísla: délka okruhu, první ročník, obnova) · <em>Jak to u nás vypadá</em> (slider fotek, číslování, ukazatel) · <em>Historie</em> (časová osa vlevo, příběh vpravo) · <em>Partneři</em> (mřížka log).</td></tr>
+      <tr><td><strong>Aktuality</strong></td><td>Hero · <em>Co je nového?</em> · lišta hledání a řazení · měsíční skupiny (měsíc + rok, řádek: datum, název, perex, Číst dál, náhled).</td></tr>
+      <tr><td><strong>Detail aktuality</strong></td><td>Tmavá hlavička (datum, nadpis, podnadpis, zpět) · volitelná titulní fotka · text sloupec 40 rem (volitelná fotka s popiskem) · tlačítko zpět.</td></tr>
+      <tr><td><strong>Kontakt</strong></td><td>Hero · <em>Spojte se s námi</em> (Telefon vlevo, E-mail a Sociální sítě vpravo) · <em>Kudy k nám</em> (upozornění přes šířku obsahu, pod ním text a mapa).</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="m-sec" id="komponenty">
+  <div class="m-wrap">
+    <h2 class="display">Komponenty podstránek</h2>
+    <div class="m-grid c2">
+      <div class="m-card"><h3>Lišta vyhledávání (Aktuality)</h3><ul><li>Jen obrys 2 px, bez výplně a overlaye, hranatá.</li><li>Hledat v aktualitách: velký nápis, spodní čára 3 px. Při aktivním poli se <strong>černá čára přebarví na červenou</strong>, nová se nekreslí.</li><li>Řazení schované pod ikonou kalendáře, tlačítko má průhlednou výplň. Hover a otevření kreslí kolem tlačítka černý rámeček.</li><li>Jen hledání a řazení podle data. Žádné filtry rok, měsíc ani téma.</li></ul></div>
+      <div class="m-card"><h3>Řádek aktuality</h3><ul><li>Datum vlevo (den.měsíc. + den v týdnu mono), název a perex uprostřed, „Číst dál“ s podtržením, náhled vpravo.</li><li>Seskupeno po měsících, nadpis měsíce + rok.</li><li>Datum je vždy datum zveřejnění.</li></ul></div>
+      <div class="m-card"><h3>Kontaktní řádky</h3><ul><li>Jméno a role vlevo (role mono), telefon nebo e-mail vpravo.</li><li>Horní linka 3 px, mezi řádky tenká. Hover = červený text.</li><li>Telefon a E-mail vedle sebe, pod E-mailem čtvercové ikony sítí (Facebook, Instagram aktivní; YouTube, TikTok zatím bez odkazu).</li></ul></div>
+      <div class="m-card"><h3>Upozornění</h3><ul><li>Nenápadné: průhledný rámeček s jemným okrajem, červený pruh 3 px vlevo, malá červená ikona.</li><li>Šířka stejná jako obsah sekce, nad stínem mapy.</li><li>Text: „Na trať jezděte jen okolo prodejny COOP. Nevjíždějte na pole, louky ani do lesů.“</li></ul></div>
+      <div class="m-card"><h3>Tlačítko zpět</h3><ul><li>Dvě na detailu: v hlavičce (bílý obrys) a na konci textu (černý obrys, na hover plné černé).</li><li>Z odkazu ze Startu: „Zpět na hlavní stránku“. Z Aktualit: „Zpět na aktuality“. Jinak vede na Aktuality.</li></ul></div>
+      <div class="m-card"><h3>Volitelné fotky v textu</h3><ul><li>Titulní fotka a fotka v textu jsou nepovinné. Bez nich stránka zůstává čistě textová.</li><li>Titulní rádius 32 px, v textu 24 px, popisek 14 px.</li><li>Ve vývoji jsou označené čárkovaným placeholderem.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="m-sec" id="mobil">
+  <div class="m-wrap">
+    <h2 class="display">Mobil</h2>
+    <p class="m-lead">Mobilní verze má stejný jazyk jako počítač, jen skládá obsah do jednoho sloupce. Wireframy jsou v šířce 390 px.</p>
+    <div class="m-grid c3">
+      <div class="m-card"><h3>Zlomy</h3><ul><li><code>1180 px</code>: číslování 01–05 v menu zmizí.</li><li><code>960 px</code>: hero a sekce do jednoho sloupce, menší logo.</li><li><code>640 px</code>: mobil, hamburger menu, menší nadpisy.</li></ul></div>
+      <div class="m-card"><h3>Hlavička a menu</h3><ul><li>Logo vlevo, vpravo tlačítko „Menu“ s hamburgerem.</li><li>Celoobrazovkové tmavé menu s obřími odkazy 01–06, dole adresa, Facebook a e-mail.</li><li>Zavře se křížkem, klávesou Esc nebo kliknutím na odkaz.</li></ul></div>
+      <div class="m-card"><h3>Obsah</h3><ul><li>Hero: nadpis <code>clamp(56px, 15vw, 120px)</code>, tlačítka vedle sebe, výška 48 px.</li><li>Rozcestník poměr 7 : 3, „Co u nás najdete“ ve dvou sloupcích.</li><li>Aktuality a archiv jsou posuvná řada (šipky i tah prstem přes 40 px).</li><li>Dlouhé texty na O trati jsou sbalené, tlačítko Více je rozbalí.</li><li>Hover se na dotykových zařízeních nepoužívá.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="udrzba">
+  <div class="m-wrap">
+    <h2 class="display">Údržba</h2>
+    <p class="m-lead">Stránka, kterou návštěvníci uvidí, když je web vypnutý. Je samostatná (vrací HTTP 503 s hlavičkou Retry-After), a proto nenačítá styly webu.</p>
+    <div class="m-grid c3">
+      <div class="m-card"><h3>Vzhled</h3><ul><li>Pozadí písková <code>#f2ebe3</code> jako web, dekor jako v hero: tečkované zrno, vrstevnice a pravítko.</li><li>Štítek „Stránka je dočasně vypnutá“ se šikmou červenou značkou.</li><li>Nadpis „Web je v údržbě“, druhý řádek červeně, zešikmený o −8°.</li><li>Červené tlačítko se seříznutým rohem „Zavolat +420 734 579 111“.</li><li>Bez patičky, šachovnice a loga na pozadí, dole červená hrana 4 px.</li></ul></div>
+      <div class="m-card"><h3>Ovládání</h3><ul><li>V administraci na přehledu dlaždice „Web běží“ s tlačítkem Vypnout web, vždy s potvrzením.</li><li>Zpět zapnete stejnou dlaždicí.</li><li>V horní liště administrace svítí štítek „Web běží“ (zelený) nebo „Web je vypnutý“ (červený).</li><li>Administrace a její API fungují i při vypnutém webu.</li></ul></div>
+      <div class="m-card"><h3>Wireframy</h3><ul><li>PC: <code>wireframy/pc/09-udrzba.png</code>.</li><li>Mobil: <code>wireframy/mobil/09-udrzba.png</code>.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="wireframy">
+  <div class="m-wrap">
+    <h2 class="display">Wireframy</h2>
+    <p class="m-lead">Černobílé wireframy podle skutečných pozic ze stránek. Fotky jsou šedé bloky, texty skutečné. V hero jsou nadpisy v wireframech bílé na šedé, písmo je Inter místo Archivo.</p>
+    <div class="m-card"><p>Soubor ve Figmě: <a href="https://www.figma.com/design/Zmh0Tp3umbHc7YfHjl7IKT" target="_blank" rel="noopener"><code>Rudnická rokle — wireframy</code></a>, stránky „Wireframy – desktop“ (1440 px, 9 obrazovek) a „Wireframy – mobil“ (390 px, 10 obrazovek).</p><p style="margin-top:8px;">Exporty jsou ve složce <code>wireframy/</code> jako PNG (<code>pc/</code> a <code>mobil/</code>). Kliknutím na náhled se otevře celá velikost.</p></div>
+    <h3 style="margin-top:28px;">PC</h3>
+    <div class="m-grid c4" style="margin-top:20px;"><a class="m-card" href="../wireframy/pc/01-start.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/01-start.png" alt="Wireframe: 01 Start" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">01 Start</p></a><a class="m-card" href="../wireframy/pc/02-zavody.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/02-zavody.png" alt="Wireframe: 02 Závody" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">02 Závody</p></a><a class="m-card" href="../wireframy/pc/03-treninky.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/03-treninky.png" alt="Wireframe: 03 Tréninky" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">03 Tréninky</p></a><a class="m-card" href="../wireframy/pc/04-o-trati.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/04-o-trati.png" alt="Wireframe: 04 O trati" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">04 O trati</p></a><a class="m-card" href="../wireframy/pc/05-aktuality.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/05-aktuality.png" alt="Wireframe: 05 Aktuality" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">05 Aktuality</p></a><a class="m-card" href="../wireframy/pc/06-aktualita-detail.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/06-aktualita-detail.png" alt="Wireframe: 06 Detail aktuality" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">06 Detail aktuality</p></a><a class="m-card" href="../wireframy/pc/07-kontakt.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/07-kontakt.png" alt="Wireframe: 07 Kontakt" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">07 Kontakt</p></a><a class="m-card" href="../wireframy/pc/08-okno-akce.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/08-okno-akce.png" alt="Wireframe: 08 Okno akce" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">08 Okno akce</p></a><a class="m-card" href="../wireframy/pc/09-udrzba.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/pc/09-udrzba.png" alt="Wireframe: 09 Údržba" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">09 Údržba</p></a></div>
+    <h3 style="margin-top:28px;">Mobil</h3>
+    <div class="m-grid c4" style="margin-top:20px;"><a class="m-card" href="../wireframy/mobil/01-start.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/01-start.png" alt="Wireframe: 01 Start" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">01 Start</p></a><a class="m-card" href="../wireframy/mobil/02-zavody.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/02-zavody.png" alt="Wireframe: 02 Závody" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">02 Závody</p></a><a class="m-card" href="../wireframy/mobil/03-treninky.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/03-treninky.png" alt="Wireframe: 03 Tréninky" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">03 Tréninky</p></a><a class="m-card" href="../wireframy/mobil/04-o-trati.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/04-o-trati.png" alt="Wireframe: 04 O trati" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">04 O trati</p></a><a class="m-card" href="../wireframy/mobil/05-aktuality.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/05-aktuality.png" alt="Wireframe: 05 Aktuality" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">05 Aktuality</p></a><a class="m-card" href="../wireframy/mobil/06-aktualita-detail.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/06-aktualita-detail.png" alt="Wireframe: 06 Detail aktuality" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">06 Detail aktuality</p></a><a class="m-card" href="../wireframy/mobil/07-kontakt.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/07-kontakt.png" alt="Wireframe: 07 Kontakt" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">07 Kontakt</p></a><a class="m-card" href="../wireframy/mobil/08-okno-akce.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/08-okno-akce.png" alt="Wireframe: 08 Okno akce" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">08 Okno akce</p></a><a class="m-card" href="../wireframy/mobil/09-udrzba.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/09-udrzba.png" alt="Wireframe: 09 Údržba" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">09 Údržba</p></a><a class="m-card" href="../wireframy/mobil/10-menu.png" target="_blank" rel="noopener" style="padding:12px;"><img src="../wireframy/mobil/10-menu.png" alt="Wireframe: 10 Menu" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);"><p style="margin-top:8px;font-size:13px;">10 Menu</p></a></div>
+  </div>
+</section>
+
+<section class="m-sec" id="pohyb">
+  <div class="m-wrap">
+    <h2 class="display">Pohyb</h2>
+    <div class="m-grid c3">
+      <div class="m-card"><h3>Časování</h3><p>Hover 150 ms, vstupy 420–800 ms, křivka <code>cubic-bezier(0.22, 1, 0.36, 1)</code>.</p></div>
+      <div class="m-card"><h3>Při scrollu</h3><p>Hlavička se mění při 32 px. Karty při vstupu do obrazovky vyjedou a ztmavnou (<code>IntersectionObserver</code>, jednou). Žádný paralax.</p></div>
+      <div class="m-card"><h3>Omezení</h3><p>Jen <code>prefers-reduced-motion</code> ze systému. Žádný vlastní přepínač. Video na Startu se přehrává vždy (je tiché), ostatní animace se při omezení vypnou.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="obsah">
+  <div class="m-wrap">
+    <h2 class="display">Obsah a texty</h2>
+    <div class="m-grid c2">
+      <div class="m-card"><h3>Tón</h3><ul><li>Česky, věcně, bez prodejních frází.</li><li>Text bere ze starého webu a plakátů, nic nevymýšlet.</li><li>Blog se jmenuje <strong>Aktuality</strong>.</li><li>Hlavní stránka se jmenuje <strong>Start</strong>, historie je <strong>O trati</strong>.</li></ul></div>
+      <div class="m-card"><h3>Pevná fakta</h3><ul><li>Rudnická rokle, Rudník u Trutnova, od roku 1966.</li><li>Adresa: Rudník č. p. 313, příjezd okolo COOP.</li><li>Tréninky: Út, Čt, Pá 14:00–18:30, So 10:00–18:30.</li><li>GPS 50.572° N, 15.734° E. Okres Trutnov.</li><li>Facebook: facebook.com/Rudnickarokle, e-mail pavel.smahel@tiscali.cz.</li><li>Pořadatel: SMX Racing Team Rudník.</li></ul></div>
+      <div class="m-card"><h3>Fotky</h3><ul><li>U několika fotek je vodoznak autora (Pavel Horák Photo, Kristýna Dvořáčková, Jiříček, Josef Štěpán). Před spuštěním ověřit práva.</li><li>Výřez fotek vždy tak, aby byl vidět jezdec.</li></ul></div>
+      <div class="m-card"><h3>Akce a data</h3><ul><li>Akce mohou být jinde, ale pořádané Rudnickou roklí.</li><li>Datum aktuality = datum zveřejnění.</li><li>Nic nestavět na proběhlém závodě (23. 8. 2026).</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="grav">
+  <div class="m-wrap">
+    <h2 class="display">Grav a administrace</h2>
+    <p class="m-lead">Web běží na Gravu. Správce (Pavel) má jednoduché rozhraní „RR: ADMIN“ v češtině a v červené z loga <code>#e24427</code>.</p>
+    <div class="m-grid c3">
+      <div class="m-card"><h3>Co se edituje</h3><ul><li>Aktuality (nadpis, podnadpis, datum, obrázek, text s fotkami) a závody (datum, plakát, program, vstupné, informace, výsledky).</li><li>Tréninky: tréninkové dny, poznámka, SMX soustředění a ceník, který se mění jen jako číslo v Kč.</li><li>Telefony, e-maily a odkazy na sítě jsou v šablonách.</li></ul></div>
+      <div class="m-card"><h3>Rozhraní pro Pavla</h3><ul><li>Levé menu: Přehled, Aktuality, Závody, Tréninky a SMX, Návod.</li><li>Horní lišta: Zobrazit web, přepínač světlého a tmavého režimu, datum a čas, stav webu, Vymazat mezipaměť.</li><li>Stránka: jen Náhled, Smazat a Uložit; Náhled ukazuje desktop s tlačítkem Zavřít náhled.</li><li>Přehled: návštěvnost, vypínač webu, kontakt na tvůrce a stav systému.</li></ul></div>
+      <div class="m-card"><h3>Fotky v textu</h3><ul><li>Tlačítko obrázku v editoru otevře výběr souboru ze zařízení, fotka se zmenší (max. 2000 px, WebP), nahraje a vloží.</li><li>Po kliknutí na řádek s fotkou se dole ukáže Velikost fotky: 25, 50, 75 nebo 100 %.</li><li>Text aktuality je vždy uprostřed stránky, sloupec 40 rem.</li></ul></div>
+      <div class="m-card"><h3>Šablony</h3><ul><li>Hlavička a patička jsou sdílené, odkazy a aktivní stav podle stránky.</li><li>Jedna šablona detailu aktuality s poli nadpis, podnadpis, datum, text.</li><li>V patičce je odkaz na PDF Ochrana soukromí.</li></ul></div>
+      <div class="m-card"><h3>Role</h3><ul><li>Správce webu (administrátor) vidí vše.</li><li>Editor (Pavel) nevidí Stránky, Média, Nástroje ani Zabezpečení, a nemůže smazat ani přesunout stránky.</li></ul></div>
+      <div class="m-card"><h3>Před nasazením</h3><ul><li>Nastavit <code>site_host</code> a doménu v canonical, sitemapě a značkách.</li><li>Smazat testovací obsah, založit účty na serveru, vymazat mezipaměť.</li><li>Ověřit práva k fotkám a plakátům a texty k revizi majitelem.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec" id="soubory">
+  <div class="m-wrap">
+    <h2 class="display">Soubory</h2>
+    <p class="m-lead">Společné styly a skripty jsou jednou, každá stránka má vlastní CSS a JS, jen když je potřebuje.</p>
+    <div class="m-grid c2">
+      <div class="m-card"><h3>Styly</h3><ul><li><code>assets/css/global.css</code>: proměnné, písma, hlavička, patička, tlačítka a opakované prvky.</li><li><code>assets/css/index.css</code>, <code>zavody.css</code>, <code>treninky.css</code>, <code>trat.css</code>, <code>aktuality.css</code>, <code>aktualita.css</code>, <code>kontakt.css</code>: vždy jen to, co patří dané stránce.</li></ul></div>
+      <div class="m-card"><h3>Skripty</h3><ul><li><code>assets/js/global.js</code>: hlavička, mobilní menu, plovoucí „Nahoru“.</li><li><code>rail.js</code>: posuvná řada karet (Start, Závody).</li><li><code>index.js</code> (video a najíždění karet), <code>zavody.js</code>, <code>trat.js</code>, <code>aktuality.js</code>, <code>aktualita.js</code>, <code>kontakt.js</code>.</li></ul></div>
+      <div class="m-card"><h3>Složky</h3><ul><li><code>assets/</code>: <code>css</code>, <code>js</code>, <code>fonts</code> (Archivo, JetBrains Mono, jen latin a latin-ext), <code>images</code> (WebP), <code>videos</code>.</li><li><code>design-manual/</code>: tento manuál.</li><li><code>wireframy/</code>: PNG wireframů, <code>pc/</code> a <code>mobil/</code>.</li></ul></div>
+      <div class="m-card"><h3>Pravidla pro úpravy</h3><ul><li>Nové pravidlo patří do <code>global.css</code>, jen když ho používá víc stránek, jinak do CSS dané stránky.</li><li>Nový obrázek nejdřív do WebP (kvalita ~80, max 2000 px), vždy s <code>width</code> a <code>height</code>.</li><li>Pořadí v souboru je kaskáda, pozdější pravidlo přebíjí dřívější.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="m-foot"><div class="m-wrap">Design manuál 2.0 · Rudnická rokle · navrhl a udržuje tacekdesign.com</div></footer>
+
+</body>
+</html>

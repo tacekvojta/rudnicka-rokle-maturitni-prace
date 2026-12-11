@@ -1,0 +1,9 @@
+{% macro card(p) %}
+  {% import 'partials/media.html.twig' as mm %}
+  {% set pm = p.media[(mm.name(p.header.poster) ~ '')|trim] %}
+  <article class="post pc{% if p.header.poster_land %} pc--land{% endif %}" data-nahled="{{ p.route }}">
+    <button type="button" class="pc__in{% if not pm %} pc__in--none{% endif %}"{% if pm %} data-poster="{{ pm.cropResize(1600, 10000).format('webp').url }}"{% endif %}{% if pm and p.header.poster_land %} style="--bg: url('{{ pm.cropResize(480, 10000).format('webp').url }}')"{% endif %} aria-label="Zobrazit informace o akci">{% if pm %}<img src="{{ pm.cropResize(p.header.poster_land ? 900 : 560, 10000).format('webp').url }}" srcset="{{ srcset(pm, p.header.poster_land ? [480, 900, 1400] : [300, 560, 840]) }}" sizes="{{ p.header.poster_land ? '(max-width: 700px) 90vw, 600px' : '(max-width: 700px) 66vw, 270px' }}" alt="{{ p.header.poster_alt }}" width="{{ pm.width }}" height="{{ pm.height }}" loading="lazy">{% endif %}<span class="pc__txt"><time class="pc__d">{{ p.date|date('j. n. Y') }}</time><span class="pc__t">{{ p.title }}</span></span></button>
+    <div class="pc__more" hidden>{{ p.content|fotky(p) }}{% if p.header.vysledky %}<h4 class="pc__res">Výsledky a průběh</h4>{{ p.header.vysledky|markdown|fotky(p) }}{% endif %}</div>
+  </article>
+{% endmacro %}
+

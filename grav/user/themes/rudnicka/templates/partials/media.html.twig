@@ -1,0 +1,2 @@
+{# Název souboru z pole „file“ (nahrání přímo ve formuláři) nebo ze staršího textového pole #}
+{% macro name(v) %}{% if v is iterable %}{% if v|length %}{{ (v|first).name }}{% endif %}{% else %}{{ v }}{% endif %}{% endmacro %}

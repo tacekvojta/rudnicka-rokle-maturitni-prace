@@ -1,0 +1,28 @@
+name: Obsah webu
+slug: obsah
+type: plugin
+version: 1.0.0
+description: Přímé odkazy v menu administrace na Aktuality, Závody a Tréninky.
+icon: list
+author:
+  name: Tacek Design
+license: proprietary
+compatibility:
+  grav: ['2.1']
+dependencies:
+  - { name: grav, version: '>=2.1.0' }
+  - { name: api, version: '>=1.0.28' }
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin aktivní
+      highlight: 1
+      default: 1
+      options:
+        1: Ano
+        0: Ne
+      validate:
+        type: bool

@@ -1,0 +1,152 @@
+{% extends 'partials/base.html.twig' %}
+{% import 'partials/media.html.twig' as mm %}
+{% set active = 'zavody' %}
+{% set body_class = 'has-wm wm-up' %}
+{% set header_solid = true %}
+{% block meta %}
+  <meta name="description" content="Závody a akce pořádané Rudnickou roklí: nejbližší závod, program, vstupné, informace pro jezdce a archiv.">
+  <link rel="canonical" href="https://rudnickarokle.cz/zavody">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rudnická rokle">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Závody | Rudnická rokle">
+  <meta property="og:description" content="Závody a akce pořádané Rudnickou roklí: nejbližší závod, program, vstupné, informace pro jezdce a archiv.">
+  <meta property="og:url" content="https://rudnickarokle.cz/zavody">
+  <meta property="og:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Závody | Rudnická rokle">
+  <meta name="twitter:description" content="Závody a akce pořádané Rudnickou roklí: nejbližší závod, program, vstupné, informace pro jezdce a archiv.">
+  <meta name="twitter:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <title>Závody | Rudnická rokle</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://rudnickarokle.cz/zavody","name":"Závody | Rudnická rokle","description":"Závody a akce pořádané Rudnickou roklí: nejbližší závod, program, vstupné, informace pro jezdce a archiv.","inLanguage":"cs","isPartOf":{"@id":"https://rudnickarokle.cz/#web"},"about":{"@id":"https://rudnickarokle.cz/#areal"}},{"@type":"Event","name":"Open MČR v motokrosu, XII. ročník","startDate":"2027-08-22","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Rudnická rokle","address":{"@type":"PostalAddress","streetAddress":"Rudník č. p. 313","addressLocality":"Rudník","addressCountry":"CZ"},"geo":{"@type":"GeoCoordinates","latitude":50.572319,"longitude":15.73394}},"organizer":{"@type":"Organization","name":"Rudnická rokle","url":"https://rudnickarokle.cz/"},"image":["https://rudnickarokle.cz/user/themes/rudnicka/assets/images/plakat-motoskijoring-2026.webp"],"offers":[{"@type":"Offer","name":"Dospělí","price":"300","priceCurrency":"CZK","url":"https://rudnickarokle.cz/zavody","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Děti od 120 cm","price":"100","priceCurrency":"CZK","url":"https://rudnickarokle.cz/zavody","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Děti do 120 cm","price":"0","priceCurrency":"CZK","url":"https://rudnickarokle.cz/zavody","availability":"https://schema.org/InStock"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://rudnickarokle.cz/"},{"@type":"ListItem","position":2,"name":"Závody","item":"https://rudnickarokle.cz/zavody"}]}]}</script>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/zavody.css', 90) %}
+{% endblock %}
+{% block head_extra %}
+
+{% endblock %}
+{% block main %}
+    <section class="zh" aria-label="Úvod">
+      <div class="zh__bg" aria-hidden="true">
+        <img class="zh__img" src="{{ theme_url }}/assets/images/trat-1.webp" srcset="{{ theme_url }}/assets/images/trat-1-640.webp 640w, {{ theme_url }}/assets/images/trat-1-768.webp 768w, {{ theme_url }}/assets/images/trat-1-1024.webp 1024w, {{ theme_url }}/assets/images/trat-1.webp 1600w" sizes="100vw" alt="" width="1600" height="1065">
+        <div class="zh__tint"></div>
+        <div class="zh__shade"></div>
+        <div class="zh__grain"></div>
+      </div>
+      <h1 class="display zh__t">Závody</h1>
+      <div class="zh__tick" aria-hidden="true"></div>
+      <div class="zh__atmos" aria-hidden="true"><svg class="zh__arcs" viewBox="0 0 1000 350" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true"><g stroke="#fff" stroke-width="1.25" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M 559.1 343.7 A 414 414 0 0 0 1041 -121.6" stroke-opacity=".3"/><path d="M 550.8 391 A 462 462 0 0 0 1088.5 -128.3" stroke-opacity=".22"/><path d="M 542.5 438.3 A 510 510 0 0 0 1136 -135" stroke-opacity=".15"/></g></svg></div>
+    </section>
+
+    <div class="zs">
+
+      <!-- NADCHÁZEJÍCÍ -->
+      <section class="section wm wm--l section--flush" id="upSec" aria-label="Nadcházející závody">
+        <div class="wrap">
+          <div class="zs__head"><h2 class="display h2">Nadcházející</h2><i class="zs__line" aria-hidden="true"></i></div>
+
+          {% set cz_days = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'] %}
+          {% set cz_months_gen = ['', 'ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'] %}
+          {% set up = [] %}
+          {% set arch = [] %}
+          {% for p in page.children.published.order('date', 'desc') %}
+            {% if p.header.archiv %}{% set arch = arch|merge([p]) %}{% else %}{% set up = up|merge([p]) %}{% endif %}
+          {% endfor %}
+          {% set up = up|reverse %}
+
+          <div class="zsp" id="upPlaceholder"{% if up|length %} hidden{% endif %}>
+            <h3 class="zsp__t">Termíny nových závodů budou oznámeny.</h3>
+            <p class="lead">Jakmile je budeme znát, objeví se tady včetně programu, vstupného a informací pro jezdce.</p>
+          </div>
+
+          {% if up|length %}
+          {% set n = up|first %}
+          {% set nd = n.date %}
+          {% set np = n.media[(mm.name(n.header.poster) ~ '')|trim] %}
+          <article class="nxt" data-nahled="{{ n.route }}">
+            <div class="nxt__split">
+              {% if np %}<div class="nxt__poster"><span class="nxt__slab" aria-hidden="true"></span><img src="{{ np.cropResize(900, 4000).format('webp').url }}" srcset="{{ srcset(np, [480, 900, 1300]) }}" sizes="(max-width: 700px) 64vw, 430px" alt="{{ n.header.poster_alt }}" width="{{ np.width }}" height="{{ np.height }}"></div>{% endif %}
+              <div class="nxt__in">
+                <p class="nxt__big" role="img" aria-label="{{ cz_days[nd|date('w')|number_format]|capitalize }} {{ nd|date('j') }}. {{ cz_months_gen[nd|date('n')|number_format] }} {{ nd|date('Y') }}">{{ nd|date('j') }}<i>.</i>{{ nd|date('n') }}<i>.</i><small>{{ nd|date('Y') }}</small></p>
+                <h3 class="nxt__t">{{ n.title }}</h3>
+                <div class="nxt__lead">{{ n.content|raw }}</div>
+              </div>
+            </div>
+
+            {% if n.header.program or n.header.vstupne or n.header.pro_jezdce %}
+            <div class="feat nxt__feat">
+              {% if n.header.program %}
+              <div class="feat__i">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <h3 class="feat__t">Program dne</h3>
+                <ul class="nxt__list nxt__list--prog">
+                  {% for r in n.header.program %}<li><time>{{ r.cas }}</time><span>{{ r.text }}</span></li>{% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+              {% if n.header.vstupne %}
+              <div class="feat__i">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                <h3 class="feat__t">Vstupné</h3>
+                <ul class="nxt__list">
+                  {% for r in n.header.vstupne %}<li><span>{{ r.label }}</span><b>{{ r.cena }}</b></li>{% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+              {% if n.header.pro_jezdce or n.header.pozn %}
+              <div class="feat__i">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+                <h3 class="feat__t">Pro jezdce</h3>
+                {% if n.header.pro_jezdce %}<ul class="nxt__list">
+                  {% for r in n.header.pro_jezdce %}<li><span>{{ r.label }}</span><b>{{ r.hodnota }}</b></li>{% endfor %}
+                </ul>{% endif %}
+                {% if n.header.pozn %}<div class="nxt__note">{% if n.header.pozn_titul %}<p class="nxt__note-t">{{ n.header.pozn_titul }}</p>{% endif %}{{ n.header.pozn|markdown|raw }}</div>{% endif %}
+              </div>
+              {% endif %}
+            </div>
+            {% endif %}
+          </article>
+          {% endif %}
+
+          {% import 'partials/zavod-card.html.twig' as zv %}
+
+          <div class="posts" id="upList"{% if up|length < 2 %} hidden{% endif %}>
+            {% for p in up|slice(1) %}{{ zv.card(p) }}{% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCHIV -->
+      <section class="section wm wm--r section--flush" id="archSec" aria-label="Archiv akcí"{% if not arch|length %} hidden{% endif %}>
+        <div class="wrap">
+          <div class="blog-head">
+            <h2 class="display h2">Archiv</h2>
+            <div class="blog-ctrl">
+              <a href="https://www.casomeric.cz/kalendar/index.php?rok=2026&amp;disciplina=MTX" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Výsledky na casomeric.cz</a>
+              <button type="button" class="rail-btn" id="railPrev" aria-label="Předchozí akce" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="rail-btn" id="railNext" aria-label="Další akce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="posts posts--rail" id="postRail">
+            {% for p in arch %}{{ zv.card(p) }}{% endfor %}
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="section loc5 section--flush" aria-hidden="true">
+      <div class="wrap">
+        <svg class="loc5__word" viewBox="0 0 1000 127" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><text x="24" y="126" textLength="958" lengthAdjust="spacing" transform="skewX(-8)">RUDNICKÁ ROKLE</text></svg>
+      </div>
+    </section>
+  {% endblock %}
+{% block scripts %}
+  <script src="{{ theme_url }}/assets/js/rail.js"></script>
+  <script src="{{ theme_url }}/assets/js/zavody.js"></script>
+{% endblock %}

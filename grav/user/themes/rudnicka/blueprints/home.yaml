@@ -1,0 +1,21 @@
+title: Start (pevná stránka)
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        obsah:
+          type: tab
+          title: Stránka
+          fields:
+            info:
+              type: display
+              label: Pevná stránka
+              content: 'Obsah této stránky nastavuje správce webu. Zde ho nelze měnit.'
+              markdown: false
+            header.title:
+              type: text
+              label: Název stránky
+              validate:
+                required: true

@@ -1,0 +1,38 @@
+{# stav tratě se přepíná v administraci na stránce Tréninky (záložka Stav tratě) #}
+{% set trat = (grav.pages.find('/treninky').header.trat ?? {}) %}
+{% set trat_zavreno = trat.zavreno ?? false %}
+<!DOCTYPE html>
+<html lang="cs" data-theme-url="{{ theme_url }}"{% if trat_zavreno %} class="trk-closed"{% endif %}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block meta %}{% endblock %}
+  <meta name="theme-color" content="#f2ebe3">
+  <link rel="preload" href="{{ theme_url }}/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {% block head_extra %}{% endblock %}
+  {# styly jdou přes Grav pipeline: spojí se do jednoho minifikovaného souboru #}
+  {% do assets.addCss('theme://assets/css/global.css', 100) %}
+  {% block page_css %}{% endblock %}
+  {{ assets.css()|raw }}
+  <link rel="icon" href="{{ theme_url }}/assets/images/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="{{ theme_url }}/assets/images/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ theme_url }}/assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="{{ theme_url }}/site.webmanifest">
+</head>
+<body{% if body_class %} class="{{ body_class }}"{% endif %}>
+  {# bez_menu = stránka bez hlavičky a patičky (např. 404) #}
+  {% if not bez_menu %}
+  <a href="#main-content" class="skip-link">Přeskočit na obsah</a>
+
+  {% include 'partials/header.html.twig' %}
+  {% endif %}
+
+  <main id="main-content">
+  {% block main %}{% endblock %}
+  </main>
+
+  {% if not bez_menu %}{% include 'partials/footer.html.twig' %}{% endif %}
+  <script src="{{ theme_url }}/assets/js/global.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

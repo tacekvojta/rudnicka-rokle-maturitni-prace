@@ -1,0 +1,23 @@
+# Generované Gravem (vytvoří se samo znovu)
+/cache/*
+!/cache/.gitkeep
+/logs/*
+!/logs/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+/images/*
+!/images/.gitkeep
+/assets/*
+!/assets/.gitkeep
+/backup/*
+!/backup/.gitkeep
+
+# Tajné a osobní údaje (nikdy do gitu)
+/user/accounts/*.yaml
+/user/config/security-private.php
+/user/data/*
+.env
+
+# Systémové soubory
+.DS_Store
+Thumbs.db

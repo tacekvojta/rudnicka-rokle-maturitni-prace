@@ -1,0 +1,132 @@
+{% extends 'partials/base.html.twig' %}
+{% import 'partials/media.html.twig' as mm %}
+{% set active = 'treninky' %}
+{% set body_class = 'has-wm wm-tr' %}
+{% set header_solid = true %}
+{% block meta %}
+  <meta name="description" content="Kdy se v Rudnické rokli jezdí (út, čt, pá, so), kolik stojí trénink pro dospělé, ženy a děti a jak funguje SMX soustředění.">
+  <link rel="canonical" href="https://rudnickarokle.cz/treninky">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rudnická rokle">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Tréninky a ceník | Rudnická rokle">
+  <meta property="og:description" content="Kdy se v Rudnické rokli jezdí (út, čt, pá, so), kolik stojí trénink pro dospělé, ženy a děti a jak funguje SMX soustředění.">
+  <meta property="og:url" content="https://rudnickarokle.cz/treninky">
+  <meta property="og:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tréninky a ceník | Rudnická rokle">
+  <meta name="twitter:description" content="Kdy se v Rudnické rokli jezdí (út, čt, pá, so), kolik stojí trénink pro dospělé, ženy a děti a jak funguje SMX soustředění.">
+  <meta name="twitter:image" content="https://rudnickarokle.cz/user/themes/rudnicka/assets/images/og-rudnicka-rokle.jpg">
+  <title>Tréninky a ceník | Rudnická rokle</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://rudnickarokle.cz/treninky","name":"Tréninky a ceník | Rudnická rokle","description":"Kdy se v Rudnické rokli jezdí (út, čt, pá, so), kolik stojí trénink pro dospělé, ženy a děti a jak funguje SMX soustředění.","inLanguage":"cs","isPartOf":{"@id":"https://rudnickarokle.cz/#web"},"about":{"@id":"https://rudnickarokle.cz/#areal"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://rudnickarokle.cz/"},{"@type":"ListItem","position":2,"name":"Tréninky","item":"https://rudnickarokle.cz/treninky"}]}]}</script>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/treninky.css', 90) %}
+{% endblock %}
+{% block head_extra %}
+
+{% endblock %}
+{% block main %}
+    <section class="zh zh--right" aria-label="Úvod">
+      <div class="zh__bg" aria-hidden="true">
+        <img class="zh__img op-40-12" src="{{ theme_url }}/assets/images/action-1.webp" srcset="{{ theme_url }}/assets/images/action-1-640.webp 640w, {{ theme_url }}/assets/images/action-1-768.webp 768w, {{ theme_url }}/assets/images/action-1.webp 900w" sizes="(max-width: 700px) 100vw, 64vw" alt="" width="900" height="600">
+        <div class="zh__tint"></div>
+        <div class="zh__shade"></div>
+        <div class="zh__grain"></div>
+      </div>
+      <h1 class="display zh__t">Tréninky</h1>
+      <div class="zh__atmos" aria-hidden="true"><svg class="zh__arcs" viewBox="0 0 1000 350" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true"><g stroke="#fff" stroke-width="1.25" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M 559.1 343.7 A 414 414 0 0 0 1041 -121.6" stroke-opacity=".3"/><path d="M 550.8 391 A 462 462 0 0 0 1088.5 -128.3" stroke-opacity=".22"/><path d="M 542.5 438.3 A 510 510 0 0 0 1136 -135" stroke-opacity=".15"/></g></svg></div>
+    </section>
+
+    <div class="zs zt">
+
+      <!-- CENÍK -->
+      <section class="section wm wm--r section--flush" aria-label="Ceník">
+        <div class="wrap">
+          <div class="zs__head"><h2 class="display h2">Ceník</h2></div>
+          {% set karty = [
+            {'label': 'Dospělí', 'cena': page.header.cena_dospeli ?? 400, 'popis': 'za jezdce a den', 'foto': 'cenik-dospeli'},
+            {'label': 'Ženy', 'cena': page.header.cena_zeny ?? 300, 'popis': 'za jezdkyni a den', 'foto': 'cenik-zeny'},
+            {'label': 'Děti do 80 ccm', 'cena': page.header.cena_deti ?? 300, 'popis': 'za jezdce a den', 'foto': 'cenik-deti'}
+          ] %}
+          <ul class="zt__pc">
+            {% for r in karty %}
+            <li><img width="1000" height="1250" src="{{ theme_url }}/assets/images/{{ r.foto }}.webp" srcset="{{ theme_url }}/assets/images/{{ r.foto }}-640.webp 640w, {{ theme_url }}/assets/images/{{ r.foto }}.webp 1000w" sizes="(max-width: 1100px) 92vw, 25vw" alt="" loading="lazy"><span class="zt__k">{{ r.label }}</span><div class="zt__bt"><p class="zt__v">{{ r.cena }}<small>Kč</small></p><span class="zt__u">{{ r.popis }}</span></div></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <!-- KDY SE JEZDÍ -->
+      <section class="section wm wm--l section--flush" aria-label="Rozvrh tréninků" id="trk">
+        <div class="wrap">
+          <div class="zs__head"><h2 class="display h2">Tréninkové dny</h2></div>
+          <div class="zt__split">
+            {% set dny_html %}<ul class="zt__days">
+              {% for r in page.header.dny %}<li><b>{{ r.den }}</b><span>{{ r.cas }}</span></li>{% endfor %}
+            </ul>{% endset %}
+            {% if trat_zavreno %}
+            {# trať zavřená: dny zešednou a přes ně je plná červená páska (vrstva s podkladem + vrstva s textem) #}
+            {% set paska %}<span class="trk-tape__t">Dočasně se netrénuje</span>{% if trat.nejblizsi %}<span class="trk-tape__d">Nejbližší trénink: {{ trat.nejblizsi|e|replace({'. ': '.&nbsp;'})|raw }}</span>{% endif %}{% endset %}
+            <div class="trk-col"><div class="trk-box">
+              {{ dny_html }}
+              <div class="trk-tape trk-tape--bg" aria-hidden="true">{{ paska }}</div>
+              <div class="trk-tape">{{ paska }}</div>
+            </div></div>
+            {% else %}
+            {{ dny_html }}
+            {% endif %}
+            <div class="zt__note">
+              {% if trat_zavreno %}<p class="lead trk-reason">{% if trat.duvod %}<b>{{ trat.duvod }}</b> {% endif %}Na trénink se dá domluvit telefonicky.</p>
+              {% elseif page.header.dny_poznamka %}<p class="lead">{{ page.header.dny_poznamka }}</p>{% endif %}
+              <ul class="zt__tel">
+                <li><a href="tel:+420734579111">+420 734 579 111</a><span>Pavel ml.</span></li>
+                <li><a href="tel:+420734579112">+420 734 579 112</a><span>Pavel</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {% set smx = page.header.smx %}
+      {% if smx.aktivni %}
+      <!-- SMX SOUSTŘEDĚNÍ (zapíná se přepínačem v administraci) -->
+      <section class="section wm wm--l section--flush" aria-label="SMX soustředění">
+        <div class="wrap">
+          <div class="zs__head"><h2 class="display h2">SMX soustředění</h2></div>
+          {% set sp = page.media[(mm.name(smx.poster) ~ '')|trim] %}
+          <div class="zt__smx">
+            {% if sp %}<div class="zt__photo zt__poster"><img width="{{ sp.width }}" height="{{ sp.height }}" src="{{ sp.cropResize(720, 10000).format('webp').url }}" srcset="{{ srcset(sp, [400, 720, 1080]) }}" sizes="(max-width: 1100px) 92vw, 360px" alt="{{ smx.poster_alt }}" loading="lazy"></div>{% endif %}
+            <div class="zt__smx-body">
+              {% if smx.datum %}<p class="zt__date"><span>{{ smx.datum }}</span></p>{% endif %}
+              {% if smx.popis %}<p class="lead">{{ smx.popis }}</p>{% endif %}
+              {% if smx.fakta %}<dl class="zt__facts">
+                {% for f in smx.fakta %}<div><dt>{{ f.label }}</dt><dd>{{ f.hodnota }}</dd></div>{% endfor %}
+              </dl>{% endif %}
+              {% if smx.tlacitka %}<div class="zt__act">
+                {% for b in smx.tlacitka %}
+                  {% set bf = (b.soubor is iterable and b.soubor|length) ? (b.soubor|first) : null %}
+                  {% set href = bf ? bf.url : (b.url ?: '') %}
+                  {% if href %}<a class="btn {{ b.styl == 'obrys' ? 'btn--outline' : 'btn--sq-red' }}" href="{{ href }}"{% if bf or (b.url and b.url starts with 'http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ b.text }}</a>{% endif %}
+                {% endfor %}
+              </div>{% endif %}
+              {% if smx.odeslat_email %}<p class="zt__send">{{ smx.odeslat_text }} <a href="{{ ('mailto:' ~ smx.odeslat_email)|skryt_email }}">{{ smx.odeslat_email|skryt_email }}</a>.</p>{% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+    </div>
+
+    <section class="section loc5 section--flush" aria-hidden="true">
+      <div class="wrap">
+        <svg class="loc5__word" viewBox="0 0 1000 127" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><text x="24" y="126" textLength="958" lengthAdjust="spacing" transform="skewX(-8)">RUDNICKÁ ROKLE</text></svg>
+      </div>
+    </section>
+  {% endblock %}
+{% block scripts %}
+{% endblock %}

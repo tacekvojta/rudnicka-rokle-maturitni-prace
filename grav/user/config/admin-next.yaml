@@ -1,0 +1,30 @@
+ui:
+  branding:
+    mode: custom
+    text: 'RR: ADMIN'
+    logoLight: rudnicka-rokle-logo-light.png
+    logoDark: rudnicka-rokle-logo-dark.png
+    logoHeight: 44
+    title: 'Rudnická rokle'
+    subtitle: 'Správa webu'
+    showPoweredBy: false
+    showCredit: false
+    favicon: rudnicka-rokle-favicon.png
+  defaults:
+    accentHue: 8
+    accentSaturation: 92
+    darkShade: zinc
+    fontFamily: public-sans
+    adminLanguage: cs
+dashboard:
+  site_layout:
+    preset: custom
+    widgets:
+      - id: core.stats
+        visible: false
+      - id: core.popularity
+        visible: false
+      - id: core.notifications
+        visible: false
+      - id: core.news-feed
+        visible: false

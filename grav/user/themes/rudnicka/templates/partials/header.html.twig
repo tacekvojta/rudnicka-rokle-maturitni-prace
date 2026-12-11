@@ -1,0 +1,31 @@
+<header class="hdr{% if header_solid %} is-solid{% endif %}" id="siteHeader" data-over="{{ header_solid ? 'false' : 'true' }}">
+    <div class="hdr__bar">
+      <a href="{{ base_url_relative }}/" class="hdr__logo" aria-label="Rudnická rokle, úvod">
+        <img src="{{ theme_url }}/assets/images/logo-160.webp" srcset="{{ theme_url }}/assets/images/logo-160.webp 160w, {{ theme_url }}/assets/images/logo-300.webp 300w" sizes="80px" alt="Rudnická rokle" width="84" height="84">
+      </a>
+
+      <nav class="hdr__nav" aria-label="Hlavní navigace">
+        <a href="{{ base_url_relative }}/" class="hdr__link{% if active == 'home' %} is-active{% endif %}">Start</a>
+        <a href="{{ base_url_relative }}/zavody" class="hdr__link{% if active == 'zavody' %} is-active{% endif %}">Závody</a>
+        <a href="{{ base_url_relative }}/treninky" class="hdr__link{% if active == 'treninky' %} is-active{% endif %}">Tréninky</a>
+        <a href="{{ base_url_relative }}/trat" class="hdr__link{% if active == 'trat' %} is-active{% endif %}">O trati</a>
+        <a href="{{ base_url_relative }}/aktuality" class="hdr__link{% if active == 'aktuality' %} is-active{% endif %}">Aktuality</a>
+      </nav>
+
+      <a href="{{ base_url_relative }}/kontakt" class="hdr__cta{% if active == 'kontakt' %} is-active{% endif %}">Kontakt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+
+      <button id="menuToggle" class="hdr__toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav"><span class="hdr__toggle-txt">Menu</span><span class="hdr__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav id="mainNav" class="hdr__panel" aria-label="Menu">
+        <a href="{{ base_url_relative }}/" class="is-active{% if active == 'home' %} is-active{% endif %}">Start</a>
+        <a href="{{ base_url_relative }}/zavody" class="{% if active == 'zavody' %}is-active{% endif %}">Závody</a>
+        <a href="{{ base_url_relative }}/treninky" class="{% if active == 'treninky' %}is-active{% endif %}">Tréninky</a>
+        <a href="{{ base_url_relative }}/trat" class="{% if active == 'trat' %}is-active{% endif %}">O trati</a>
+        <a href="{{ base_url_relative }}/aktuality" class="{% if active == 'aktuality' %}is-active{% endif %}">Aktuality</a>
+        <a href="{{ base_url_relative }}/kontakt" class="{% if active == 'kontakt' %}is-active{% endif %}">Kontakt</a>
+      <div class="hdr__panel-foot"><span class="hdr__panel-links"><a href="https://www.facebook.com/Rudnickarokle" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.instagram.com/rudnickarokle/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a><a href="{{ 'mailto:pavel.smahel@tiscali.cz'|skryt_email }}" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></span></div>
+      </nav>
+    </div>
+    {% if trat_zavreno %}<div class="trk-bar" role="status"><span class="trk-bar__ico" aria-hidden="true">!</span><b>Trať je dočasně uzavřena</b><a href="{{ base_url_relative }}/treninky#trk">Podrobnosti</a></div>{% endif %}
+  </header>

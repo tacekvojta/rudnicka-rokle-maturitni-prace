@@ -1,0 +1,159 @@
+title: Tréninky a ceník
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        trat:
+          type: tab
+          title: Stav tratě
+          fields:
+            header.trat.zavreno:
+              type: toggle
+              label: Trať je dočasně uzavřená
+              help: 'Zapnuto = na všech stránkách se pod menu ukáže červený pruh „Trať je dočasně uzavřena“ a přes tréninkové dny se přetáhne páska „Dočasně se netrénuje“. Vypnuto = web vypadá normálně.'
+              highlight: 0
+              default: 0
+              options:
+                1: Zavřeno
+                0: Otevřeno
+              validate:
+                type: bool
+            header.trat.nejblizsi:
+              type: text
+              label: Nejbližší trénink
+              help: 'Ukáže se na pásce jako „Nejbližší trénink: …“. Nechte prázdné, když termín ještě není známý.'
+              placeholder: sobota 12. 12.
+            header.trat.duvod:
+              type: text
+              label: Důvod uzavření
+              help: 'Ukáže se tučně vedle tréninkových dnů, za ním věta „Na trénink se dá domluvit telefonicky.“'
+              placeholder: Probíhá údržba tratě.
+        dny:
+          type: tab
+          title: Tréninkové dny
+          fields:
+            header.dny:
+              type: list
+              label: Tréninkové dny
+              style: vertical
+              fields:
+                .den:
+                  type: text
+                  label: Den
+                  placeholder: Úterý
+                .cas:
+                  type: text
+                  label: Čas
+                  placeholder: 14:00–18:30
+            header.dny_poznamka:
+              type: text
+              label: Poznámka pod dny
+              placeholder: V ostatní dny se dá trénink domluvit telefonicky.
+        cenik:
+          type: tab
+          title: Ceník
+          fields:
+            header.cena_dospeli:
+              type: number
+              label: Cena – Dospělí (Kč)
+              help: Jen číslo v korunách.
+              min: 0
+            header.cena_zeny:
+              type: number
+              label: Cena – Ženy (Kč)
+              help: Jen číslo v korunách.
+              min: 0
+            header.cena_deti:
+              type: number
+              label: Cena – Děti do 80 ccm (Kč)
+              help: Jen číslo v korunách.
+              min: 0
+        smx:
+          type: tab
+          title: SMX soustředění
+          fields:
+            header.smx.aktivni:
+              type: toggle
+              label: Zobrazit SMX soustředění na stránce
+              help: Zapnuto = sekce SMX soustředění je na stránce Tréninky vidět a můžete upravit všechno níže. Vypnuto = sekce se skryje (údaje zůstanou uložené).
+              highlight: 1
+              default: 0
+              options:
+                1: Zapnuto
+                0: Vypnuto
+              validate:
+                type: bool
+            header.smx.datum:
+              type: text
+              label: Termín
+              placeholder: 15.–17. 5.
+            header.smx.popis:
+              type: textarea
+              label: Popis
+              rows: 4
+            header.smx.poster:
+              type: file
+              label: Plakát (nahrajte přímo sem)
+              multiple: false
+              destination: 'self@'
+              accept:
+                - image/webp
+                - image/jpeg
+                - image/png
+            header.smx.poster_alt:
+              type: text
+              label: Popis plakátu (pro nevidomé)
+            header.smx.fakta:
+              type: list
+              label: Údaje (začátek, konec, cena, kapacita…)
+              style: vertical
+              fields:
+                .label:
+                  type: text
+                  label: Název
+                  placeholder: Cena
+                .hodnota:
+                  type: text
+                  label: Hodnota
+                  placeholder: 4 000 Kč
+            header.smx.tlacitka:
+              type: list
+              label: Tlačítka
+              help: Tlačítko se zobrazí, jen když je nahraný soubor nebo vyplněný odkaz.
+              style: vertical
+              fields:
+                .text:
+                  type: text
+                  label: Text tlačítka
+                  placeholder: Stáhnout přihlášku
+                .soubor:
+                  type: file
+                  label: Soubor (nahrajte přímo sem)
+                  multiple: false
+                  destination: 'self@'
+                  accept:
+                    - application/pdf
+                    - application/msword
+                    - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    - image/jpeg
+                    - image/png
+                    - image/webp
+                .url:
+                  type: text
+                  label: Nebo odkaz (https://…)
+                .styl:
+                  type: select
+                  label: Vzhled
+                  default: cervene
+                  options:
+                    cervene: Červené
+                    obrys: S obrysem
+            header.smx.odeslat_text:
+              type: text
+              label: Text před e-mailem
+              placeholder: Vyplněnou přihlášku pošlete na
+            header.smx.odeslat_email:
+              type: email
+              label: E-mail pro přihlášky

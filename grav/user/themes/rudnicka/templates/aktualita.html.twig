@@ -1,0 +1,64 @@
+{% extends 'partials/base.html.twig' %}
+{% import 'partials/media.html.twig' as mm %}
+{% set active = 'aktuality' %}
+{% set body_class = '' %}
+{% set header_solid = true %}
+{% block meta %}
+  {% set im0 = page.media[(mm.name(page.header.image) ~ '')|trim] %}
+  {# popis pro vyhledávače: perex, a když je krátký, doplní se začátkem textu #}
+  {% set popis = page.header.perex|default('')|trim %}
+  {% if popis|length < 70 %}{% set popis = (popis ~ (popis ? ' – ' : '') ~ page.content|striptags|replace({"\n": ' ', "\r": ''})|trim)|truncate(155, true, '…') %}{% endif %}
+  {% set adresa = site.url ~ page.url %}
+  <meta name="description" content="{{ popis|e('html_attr') }}">
+  <link rel="canonical" href="{{ adresa }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rudnická rokle">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="{{ page.title|e('html_attr') }}">
+  <meta property="og:description" content="{{ popis|e('html_attr') }}">
+  <meta property="og:url" content="{{ adresa }}">
+  {% if im0 %}<meta property="og:image" content="{{ site.url ~ im0.url }}">{% endif %}
+  <title>{{ page.title }} | Rudnická rokle</title>
+{% endblock %}
+{% block page_css %}
+  {% do assets.addCss('theme://assets/css/aktualita.css', 90) %}
+{% endblock %}
+{% block head_extra %}
+
+{% endblock %}
+{% block main %}
+    <article class="ar5" aria-label="Aktualita">
+      <!-- ŠABLONA PŘÍSPĚVKU: vždy nadpis + podnadpis + datum, pod tím jen text -->
+      <header class="ar5__mast">
+        <div class="ar5__fx" aria-hidden="true"><img class="ar5__bg" src="{{ theme_url }}/assets/images/aktualita-detail-hero.webp" srcset="{{ theme_url }}/assets/images/aktualita-detail-hero-640.webp 640w, {{ theme_url }}/assets/images/aktualita-detail-hero-1024.webp 1024w, {{ theme_url }}/assets/images/aktualita-detail-hero.webp 2000w" sizes="(max-width: 700px) 100vw, 64vw" alt="" width="2000" height="1331"><svg class="ar5__arcs" viewBox="0 0 1000 500" preserveAspectRatio="xMaxYMax slice" fill="none"><g stroke="#fff" stroke-width="1.25" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M 559 500 A 414 414 0 0 0 1041 -20" stroke-opacity=".3"/><path d="M 551 560 A 462 462 0 0 0 1088 -28" stroke-opacity=".2"/><path d="M 542 620 A 510 510 0 0 0 1136 -35" stroke-opacity=".12"/></g></svg></div>
+        <div class="wrap">
+          <time class="ar5__date" datetime="{{ page.date|date('Y-m-d') }}">{{ page.date|date('j. n. Y') }}</time>
+          <h1 class="display ar5__h">{{ page.title }}</h1>
+          {% if page.header.perex %}<p class="ar5__sub">{{ page.header.perex }}</p>{% endif %}
+          <a href="{{ base_url_relative }}/aktuality" class="ar5__back js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Zpět na aktuality</span></a>
+        </div>
+      </header>
+
+      {% set cv = page.media[(mm.name(page.header.cover) ~ '')|trim] %}
+      {% if cv %}<div class="wrap">
+        <figure class="ar5__cover"><img src="{{ cv.cropResize(1200, 10000).format('webp').url }}" srcset="{{ srcset(cv, [480, 800, 1200, 1600, 2000]) }}" sizes="(max-width: 1240px) calc(100vw - 40px), 1200px" fetchpriority="high" alt="{{ page.header.cover_alt }}" width="{{ cv.width }}" height="{{ cv.height }}"></figure>
+      </div>{% endif %}
+
+      <div class="wrap">
+        <div class="ar5__text">
+          {{ page.content|fotky(page) }}
+          <a href="{{ base_url_relative }}/aktuality" class="btn btn--outline ar5__end js-back"><span>Zpět na aktuality</span></a>
+        </div>
+      </div>
+    </article>
+
+    <section class="section loc5 section--flush" aria-hidden="true">
+      <div class="wrap">
+        <svg class="loc5__word" viewBox="0 0 1000 127" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><text x="24" y="126" textLength="958" lengthAdjust="spacing" transform="skewX(-8)">RUDNICKÁ ROKLE</text></svg>
+      </div>
+    </section>
+  {% endblock %}
+{% block scripts %}
+  <script src="{{ theme_url }}/assets/js/aktualita.js"></script>
+{% endblock %}

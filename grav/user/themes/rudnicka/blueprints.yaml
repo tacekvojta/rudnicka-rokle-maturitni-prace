@@ -1,0 +1,28 @@
+name: Rudnická rokle
+slug: rudnicka
+type: theme
+version: 1.0.0
+description: Téma webu motokrosového areálu Rudnická rokle.
+icon: flag-checkered
+author:
+  name: Tacek Design
+homepage: https://tacekdesign.com
+license: proprietary
+compatibility:
+  grav: ['2.1']
+dependencies:
+  - { name: grav, version: '>=2.1.0' }
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Téma aktivní
+      highlight: 1
+      default: 1
+      options:
+        1: Ano
+        0: Ne
+      validate:
+        type: bool

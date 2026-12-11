@@ -1,0 +1,12 @@
+# Grav: jen téma, stránky, pluginy a nastavení; nic citlivého
+accounts/
+data/
+config/security-private.php
+config/plugins/*-private.php
+config/**/*-private.php
+logs/
+cache/
+tmp/
+*.log
+.DS_Store
+Thumbs.db

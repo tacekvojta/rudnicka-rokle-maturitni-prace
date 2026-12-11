@@ -1,0 +1,68 @@
+title: Aktualita
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        obsah:
+          type: tab
+          title: Aktualita
+          fields:
+            header.title:
+              type: text
+              label: Nadpis
+              validate:
+                required: true
+            header.date:
+              type: datetime
+              label: Datum zveřejnění
+              help: Podle data se aktuality řadí a zobrazují na Startu (posledních 6) i v Aktualitách.
+              validate:
+                required: true
+            header.published:
+              type: toggle
+              label: Zveřejněno
+              highlight: 1
+              default: 1
+              options:
+                1: Ano
+                0: Ne (koncept)
+              validate:
+                type: bool
+            header.perex:
+              type: textarea
+              label: Podnadpis (perex)
+              help: Krátký úvod pod nadpisem aktuality a text v seznamech.
+              rows: 3
+              validate:
+                required: true
+            header.perex_list:
+              type: textarea
+              label: Kratší text do seznamu (volitelné)
+              help: Když nevyplníte, použije se podnadpis.
+              rows: 2
+            header.image:
+              type: file
+              label: Obrázek do seznamu (nahrajte přímo sem)
+              multiple: false
+              destination: 'self@'
+              accept:
+                - image/webp
+                - image/jpeg
+                - image/png
+            header.image_alt:
+              type: text
+              label: Popis obrázku (pro nevidomé)
+            header.image_position:
+              type: select
+              label: Výřez obrázku
+              default: ''
+              options:
+                '': Na střed
+                top: Nahoře (plakáty)
+                bottom: Dole
+            content:
+              type: markdown
+              label: Text aktuality
+              help: 'Fotku z počítače nebo telefonu vložíte tlačítkem obrázku v liště editoru.'
