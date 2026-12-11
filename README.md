@@ -22,6 +22,10 @@ Web pro motokrosový areál Rudnická rokle v Rudníku: start, závody, trénink
 | Teaser 16:9 | [rudnicka-rokle-teaser.mp4](teaser/rudnicka-rokle-teaser.mp4) | Propagační video na šířku. |
 | Teaser 9:16 | [rudnicka-rokle-teaser-9x16.mp4](teaser/rudnicka-rokle-teaser-9x16.mp4) | Verze na výšku pro sociální sítě. |
 
+## Teaser
+
+Propagační video k webu a areálu ve dvou formátech: na šířku (16:9) a na výšku pro sociální sítě (9:16). Teaser se promítal návštěvníkům na **Dni otevřených dveří** a měl u nich velký úspěch.
+
 ## Obsah repozitáře
 
 | Složka | Obsah |
@@ -80,17 +84,3 @@ Popis všech obrazovek je v [`wireframy/README.md`](wireframy/README.md).
 | Vlastní plugin | `obsah` – PHP + JavaScript |
 | Návrh | Figma (wireframy), design manuál v HTML |
 | Hosting | InfinityFree, PHP 8.3 |
-
-## Jak spustit web na počítači
-
-1. Stáhněte repozitář (**Code → Download ZIP**) a rozbalte ho.
-2. Je potřeba PHP 8.3 nebo novější. Ve složce `grav` spusťte vestavěný server:
-
-   ```
-   php -S localhost:8000 system/router.php
-   ```
-
-3. Otevřete [localhost:8000](http://localhost:8000).
-4. V repozitáři nejsou žádné uživatelské účty, proto vás web nejdřív přesměruje do administrace a nabídne vytvoření účtu správce. Po jeho vytvoření se web zobrazí normálně.
-
-Alternativně stačí nahrát obsah složky `grav` na libovolný PHP hosting (Apache s `.htaccess`).
